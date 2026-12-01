@@ -1,39 +1,14 @@
-# Sybil — a physical experiment, and the self-falsification that followed
+# Sybil
 
-This repository is the **public, reduced** evidence pack behind one claim:
+Sybil is a persistent autonomous engineering system run by Mat Haines. This is the public evidence pack for its phone-to-scanner optical experiment and the control study that followed.
 
-> An autonomous engineering system (Sybil / ASE) turned a consumer flatbed scanner into a
-> slow optical receiver for a phone screen, recovered framed checksummed bytes blind on real
-> hardware — and then a **later instance of the same system caught its own earlier control
-> measuring the wrong thing**, built the missing control, and narrowed the published claim to
-> what the evidence supports.
+- [Public site and case study](https://thethreethatsfour1.github.io/sybil-physical-experiment/)
+- [Evidence and replay](proof.md)
+- [Captioned proof reel](demo.md)
+- [Press and interviews](press.md)
 
-**Read the writeup:** [`index.md`](index.md) (also served as a web page via GitHub Pages).
+The physical experiment recovered seven distinct bytes in seven transmissions. A later Sybil run found that three static controls stopped at the contrast floor, so it designed surrogates to exercise the downstream decoder. The surrogate result (0/502) and the separate agreement sweep (27/400 at one frame, 0/400 each at two through four frames) are **SIMULATION-PROVEN**.
 
-## What's here
+The `data/` folder holds reduced scan-line CSVs and PNGs. The `code/` folder contains the decoder, replay, and historical experiment code. The `evidence/` folder holds the original machine-readable receipts.
 
-| path | what it is |
-|---|---|
-| `index.md` | the full writeup (the GitHub Pages site) |
-| `plots/` | the four figures in the writeup |
-| `data/` | reduced row-mean brightness series (CSV, 1 value/scan-line) + PNG previews, per transmission and per null control |
-| `code/` | the decoder/framing, the emitter-attribution experiment, and the surrogate specificity study |
-| `evidence/` | machine-readable receipts: need-sweep, surrogate study, null corpus, row-mean equivalence check |
-
-## Headline numbers (all from the receipts in `evidence/`)
-
-- 7/7 distinct bytes recovered, 56/56 bits, **0 bit errors observed** (95% upper BER bound ≈ 5.2%).
-- **0 of 502** surrogate trials that reached the checksum gate produced a false lock.
-- The **2-frames-must-agree** rule is load-bearing: `need=1` false-locks 6.75% (27/400); `need≥2` → 0/400.
-- Throughput ≈ **0.43 payload bits/s** end to end — a novelty channel, not a data link.
-
-## What is deliberately NOT here
-
-The full Sybil/ASE source, any credentials or private data, and any printer
-security/vulnerability findings (those go to the vendor first, through responsible
-disclosure). Enough is published to check the one claim; the proprietary core is not.
-
-## License
-
-- Code in `code/` — MIT (see `LICENSE`).
-- Data, figures and prose — CC BY 4.0.
+Code is MIT licensed. Data, figures and prose are CC BY 4.0.

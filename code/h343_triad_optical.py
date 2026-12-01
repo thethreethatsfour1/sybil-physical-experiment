@@ -37,7 +37,7 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
 SCANS = os.path.join(REPO, "artifacts", "printer", "scans")
-DEV = os.environ.get("TS6300_ADB", "127.0.0.1:18555")
+DEV = os.environ.get("TS6300_ADB")
 BL = "/sys/class/backlight/panel/brightness"
 TORCH = "/sys/class/leds/torch-sec1/brightness"
 BL_MAX, TORCH_MAX = 48600, 15
@@ -52,7 +52,8 @@ ROI = {
 
 
 def sh(cmd, timeout=40):
-    r = subprocess.run(["adb", "-s", DEV, "shell", "su 0 sh -c " + _q(cmd)],
+    adb = ["adb", "-s", DEV] if DEV else ["adb"]
+    r = subprocess.run(adb + ["shell", "su 0 sh -c " + _q(cmd)],
                        capture_output=True, text=True, timeout=timeout)
     return r.returncode, r.stdout.strip(), r.stderr.strip()
 
@@ -71,11 +72,11 @@ def set_emitters(bl, torch):
 
 def scan(label, dpi=75, region="0,0,2550,3508"):
     out = os.path.join(SCANS, label + ".jpg")
-    env = dict(os.environ, TS6300_ADB=DEV)
+    env = os.environ.copy()
     r = subprocess.run([sys.executable, "-I",
                         os.path.join(HERE, "escl_client.py"), "scan",
                         "--dpi", str(dpi), "--color", "RGB24", "--label", label,
-                        "--holder", "side1_20261129T194301Z", "--region", region],
+                        "--holder", "h343-factorial", "--region", region],
                        capture_output=True, text=True, timeout=300, env=env, cwd=REPO)
     meta = {}
     try:
@@ -119,7 +120,7 @@ def factorial(outdir):
               f"empty={r.get('empty',{}).get('mean','?'):>8}", flush=True)
     set_emitters(BL_REST, 0)
     res = {"unit": "H343 factorial emitter attribution", "rows": rows,
-           "roi_def": ROI, "device": DEV}
+           "roi_def": ROI}
     os.makedirs(outdir, exist_ok=True)
     p = os.path.join(outdir, "H343_factorial.json")
     json.dump(res, open(p, "w"), indent=2)
@@ -131,7 +132,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=["factorial", "roi"])
     ap.add_argument("--out", default=os.path.join(
-        REPO, "artifacts", "sain", "side_lanes", "side1_20261129T194301Z", "raw"))
+        REPO, "artifacts", "h343-factorial"))
     ap.add_argument("--frame")
     a = ap.parse_args()
     if a.cmd == "roi":

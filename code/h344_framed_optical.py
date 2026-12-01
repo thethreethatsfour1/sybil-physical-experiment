@@ -48,7 +48,7 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
 SCANS = os.path.join(REPO, "artifacts", "printer", "scans")
-DEV = os.environ.get("TS6300_ADB", "127.0.0.1:18555")
+DEV = os.environ.get("TS6300_ADB")
 KEYER = "/data/local/tmp/h344_keyer.sh"
 SYNC = [1, 1, 1, 0, 0, 1, 0]
 NDATA, NCK = 8, 4
@@ -60,7 +60,8 @@ EMPTY_ROI = (0.75, 0.98, 0.55, 0.95)
 
 
 def sh(cmd, timeout=60):
-    r = subprocess.run(["adb", "-s", DEV, "shell", "su 0 sh -c " + _q(cmd)],
+    adb = ["adb", "-s", DEV] if DEV else ["adb"]
+    r = subprocess.run(adb + ["shell", "su 0 sh -c " + _q(cmd)],
                        capture_output=True, text=True, timeout=timeout,
                        stdin=subprocess.DEVNULL)
     return r.returncode, r.stdout.strip(), r.stderr.strip()

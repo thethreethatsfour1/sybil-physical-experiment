@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title | escape }}{% unless page.url == "/" %} · Sybil{% endunless %}</title>
+  <meta name="description" content="{{ page.description | default: site.description | escape }}">
+  <meta property="og:title" content="{{ page.title | escape }}">
+  <meta property="og:description" content="{{ page.description | default: site.description | escape }}">
+  <meta property="og:image" content="{{ '/assets/sybil-poster.png' | absolute_url }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <a class="wordmark" href="{{ '/' | relative_url }}">SYBIL</a>
+    <nav aria-label="Main navigation">
+      <a href="{{ '/about-sybil.html' | relative_url }}">About</a>
+      <a href="{{ '/proof.html' | relative_url }}">Evidence</a>
+      <a href="{{ '/demo.html' | relative_url }}">Demo</a>
+      <a href="{{ '/press.html' | relative_url }}">Press</a>
+    </nav>
+  </header>
+  <main id="main"{% if page.home %} class="home"{% endif %}>{{ content }}</main>
+  <footer>
+    <a href="mailto:mathewhaines3@gmail.com">Press / demos / interviews</a>
+    <a href="https://github.com/thethreethatsfour1/sybil-physical-experiment">Source and data on GitHub ↗</a>
+  </footer>
+</body>
+</html>

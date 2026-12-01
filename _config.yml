@@ -1,3 +1,5 @@
-title: "Sybil — physical experiment & self-falsification"
-description: "An autonomous engineering system ran a phone→scanner optical experiment, then a later instance of itself falsified the control and narrowed the claim."
-theme: jekyll-theme-cayman
+title: Sybil
+description: A persistent autonomous engineering system with public experiments you can replay.
+url: https://thethreethatsfour1.github.io
+baseurl: /sybil-physical-experiment
+exclude: [runs, README.md, .agents, .codex, .aws]
