@@ -10,9 +10,9 @@ home: true
     <p class="eyebrow">Autonomous engineering system</p>
     <h1 id="sybil-title">SYBIL</h1>
     <p class="lead">Engineering experiments you can replay. Claims you can try to break.</p>
-    <p>Sybil sent data through scanner glass and found a gap in its own controls. In the Claim Workbench, withdraw the evidence and see which conclusions still hold.</p>
+    <p>Sybil sent data through scanner glass and found a gap in its own controls. In the public lab, change the decoder’s rules and find the smallest set of observations that makes it change its mind.</p>
     <div class="actions">
-      <a class="button" href="workbench.html">Open the Claim Workbench</a>
+      <a class="button" href="lab.html">Open the Decoder Policy Atlas</a>
       <a href="demo.html">Watch the 57-second proof reel</a>
       <a href="mailto:mathewhaines3@gmail.com">Press / demos / interviews</a>
     </div>

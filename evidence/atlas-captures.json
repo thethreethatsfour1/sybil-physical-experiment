@@ -1,0 +1,191 @@
+[
+  {
+    "name": "Capture \u00b7 0x00",
+    "frames": [
+      {
+        "clock": 0,
+        "at": 16,
+        "byte": 0,
+        "check": 0
+      },
+      {
+        "clock": 0,
+        "at": 35,
+        "byte": 0,
+        "check": 1
+      },
+      {
+        "clock": 0,
+        "at": 53,
+        "byte": 0,
+        "check": 0
+      }
+    ],
+    "source": "data/h344f_tx_0x00.rowmean.csv",
+    "sha256": "3e51b139631648385ec6f5b15b8321b0bb471c9a4a402b284e6d1a7ec4ce25d8",
+    "hypothesis": 10,
+    "unitLines": 44.6
+  },
+  {
+    "name": "Capture \u00b7 0x01",
+    "frames": [
+      {
+        "clock": 0,
+        "at": 1,
+        "byte": 1,
+        "check": 1
+      },
+      {
+        "clock": 0,
+        "at": 20,
+        "byte": 1,
+        "check": 1
+      },
+      {
+        "clock": 0,
+        "at": 39,
+        "byte": 1,
+        "check": 1
+      }
+    ],
+    "source": "data/h344f_tx_0x01.rowmean.csv",
+    "sha256": "23e65d871e228593c8f3a899843dfe4c4a209b40c673c441db8d6ae19f53e05f",
+    "hypothesis": 4,
+    "unitLines": 44.6
+  },
+  {
+    "name": "Capture \u00b7 0x7E",
+    "frames": [
+      {
+        "clock": 0,
+        "at": 8,
+        "byte": 242,
+        "check": 7
+      },
+      {
+        "clock": 0,
+        "at": 16,
+        "byte": 126,
+        "check": 5
+      },
+      {
+        "clock": 0,
+        "at": 27,
+        "byte": 242,
+        "check": 7
+      },
+      {
+        "clock": 0,
+        "at": 35,
+        "byte": 126,
+        "check": 5
+      },
+      {
+        "clock": 0,
+        "at": 46,
+        "byte": 242,
+        "check": 7
+      }
+    ],
+    "source": "data/h344f_tx_0x7E.rowmean.csv",
+    "sha256": "b4b2339893597423c5593089a2670f257e910f7a63cde038c6be684d66015e1f",
+    "hypothesis": 3,
+    "unitLines": 43.5
+  },
+  {
+    "name": "Capture \u00b7 0xFF",
+    "frames": [
+      {
+        "clock": 0,
+        "at": 1,
+        "byte": 255,
+        "check": 14
+      },
+      {
+        "clock": 0,
+        "at": 20,
+        "byte": 255,
+        "check": 14
+      },
+      {
+        "clock": 0,
+        "at": 39,
+        "byte": 255,
+        "check": 14
+      }
+    ],
+    "source": "data/h344f_tx_0xFF.rowmean.csv",
+    "sha256": "a0c44cb1eef279edcf264af3833e7eae78946775c4058b09b935c3a1e2ad9159",
+    "hypothesis": 5,
+    "unitLines": 43.4
+  },
+  {
+    "name": "Capture \u00b7 0x3C",
+    "frames": [
+      {
+        "clock": 0,
+        "at": 5,
+        "byte": 60,
+        "check": 15
+      },
+      {
+        "clock": 0,
+        "at": 23,
+        "byte": 57,
+        "check": 15
+      },
+      {
+        "clock": 0,
+        "at": 40,
+        "byte": 60,
+        "check": 15
+      }
+    ],
+    "source": "data/h344e_0x3C.rowmean.csv",
+    "sha256": "f43dc9d9e109ef67af91568b15b61b065c0d4ae7a597098fd82e8e4419a2eda6",
+    "hypothesis": 3,
+    "unitLines": 51.0
+  },
+  {
+    "name": "Capture \u00b7 0x5A",
+    "frames": [
+      {
+        "clock": 0,
+        "at": 15,
+        "byte": 90,
+        "check": 15
+      },
+      {
+        "clock": 0,
+        "at": 33,
+        "byte": 90,
+        "check": 15
+      }
+    ],
+    "source": "data/h344e_0x5A.rowmean.csv",
+    "sha256": "bcb9a461acd1fcea746eecd30f125d3a9a0b5b70105f6cceac3ada413da83f62",
+    "hypothesis": 2,
+    "unitLines": 51.0
+  },
+  {
+    "name": "Capture \u00b7 0xA5",
+    "frames": [
+      {
+        "clock": 0,
+        "at": 15,
+        "byte": 165,
+        "check": 15
+      },
+      {
+        "clock": 0,
+        "at": 33,
+        "byte": 165,
+        "check": 15
+      }
+    ],
+    "source": "data/h344e_0xA5.rowmean.csv",
+    "sha256": "9e90a885d8c1ab84511add7f35d434dc047ed27eb1390230fc92b226aac91bc9",
+    "hypothesis": 3,
+    "unitLines": 51.15
+  }
+]
