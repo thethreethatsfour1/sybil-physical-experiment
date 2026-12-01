@@ -1,0 +1,35 @@
+{
+  "n": 3,
+  "false_alarms": 0,
+  "fa_rate": 0.0,
+  "hypotheses_total": 0,
+  "rows": [
+    {
+      "frame": "h344f_null_static_dark.jpg",
+      "verdict": "NO_FRAME",
+      "range_dn": 22.37,
+      "n_runs": 3113,
+      "hypotheses_tried": 0,
+      "byte": null,
+      "why": "contrast 22.37 DN below the 40.0 DN floor"
+    },
+    {
+      "frame": "h344f_null_static_bright.jpg",
+      "verdict": "NO_FRAME",
+      "range_dn": 17.18,
+      "n_runs": 31,
+      "hypotheses_tried": 0,
+      "byte": null,
+      "why": "contrast 17.18 DN below the 40.0 DN floor"
+    },
+    {
+      "frame": "h344f_null_screen_off.jpg",
+      "verdict": "NO_FRAME",
+      "range_dn": 3.1,
+      "n_runs": 213,
+      "hypotheses_tried": 0,
+      "byte": null,
+      "why": "contrast 3.10 DN below the 40.0 DN floor"
+    }
+  ]
+}
