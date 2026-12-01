@@ -45,8 +45,8 @@ Honest attribution matters, so these are kept separate throughout.
 
 | | |
 |---|---|
-| **Mat asked for** | Open-ended physical experimentation with his own Canon TS6300 — "unbounded physical embodiment", cross-pollination with the phone and other devices. He did **not** specify an optical link, a framing scheme, or a decoder. |
-| **Sybil chose** | To treat the scanner's moving CCD as a *receiver*, modulate the phone's screen brightness in time, and frame the bytes like a tiny radio packet (sync word + data + checksum + an agreement rule). The mechanism, the instrument and the controls were Sybil's design. |
+| **Mat asked for** | A broad Canon + Echo + rooted-S20 physical-triad continuation. The prior crude S20→Canon brightness channel was already a proven baseline, and Mat **explicitly asked Sybil to extend it to a framed 8-bit payload with sync + payload + checksum/parity**, recover it from scanner frames, measure BER/throughput/robustness, and run the missing optical controls. He also asked for at least one new triad capability beyond the old channel. |
+| **Sybil chose** | The exact packet/decoder implementation and experimental details: the 7-bit sync pattern, exact checksum and symbol timing, blind decoder/search procedure, the ≥2-frame agreement rule, the concrete control implementations, and the execution/iteration that made the requested framed channel work. |
 | **A later Sybil lane chose** | To **challenge the first lane's own specificity control**, discovered it was measuring the wrong thing, and ran the surrogate study that reduced the claim to what the evidence supports. |
 | **Physically proven** | The optical channel carrying framed, checksummed bytes; the decoder recovering them blind; the surrogate specificity. |
 | **Still UNKNOWN** | Anything about the printer's firmware or internals — nothing in this experiment was written to the device. |
