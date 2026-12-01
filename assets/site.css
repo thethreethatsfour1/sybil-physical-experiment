@@ -83,3 +83,29 @@ footer { border-top: 1px solid var(--line); border-bottom: 0; font-size: .95rem;
 @media (max-width: 650px) {
   .atlas-layout { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Scope — local decision compiler */
+.scope-note{border-left:3px solid var(--accent,#d8b65a);padding:.9rem 1rem;margin:1.4rem 0;background:rgba(255,255,255,.035)}
+.scope-controls{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin:1.2rem 0}
+.scope-controls button,.scope-file{font:inherit;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:inherit;padding:.65rem .9rem;border-radius:.55rem;cursor:pointer}
+.scope-controls button:hover,.scope-file:hover{border-color:rgba(255,255,255,.5)}
+.scope-file input{max-width:14rem;margin-left:.45rem}
+[data-scope] textarea{width:100%;min-height:28rem;box-sizing:border-box;background:#0b0d10;color:#dfe6ed;border:1px solid rgba(255,255,255,.15);border-radius:.7rem;padding:1rem;font:13px/1.45 ui-monospace,SFMono-Regular,Consolas,monospace}
+.scope-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem;margin:1.4rem 0}
+.scope-metrics>div{padding:1rem;border:1px solid rgba(255,255,255,.13);border-radius:.75rem;background:rgba(255,255,255,.035)}
+.scope-metrics span{display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;opacity:.68;margin-bottom:.4rem}
+.scope-metrics strong{font-size:clamp(1.15rem,2vw,1.8rem)}
+.scope-lede{font-size:1.08rem;padding:1rem 1.1rem;border-radius:.75rem;background:rgba(216,182,90,.08);border:1px solid rgba(216,182,90,.22)}
+.scope-package-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin:1rem 0 1.6rem}
+.scope-package{padding:.85rem 1rem;border-radius:.7rem;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.025)}
+.scope-package h3{margin:.1rem 0 .3rem;font-size:1rem}
+.scope-package p{margin:.25rem 0}
+.scope-tag{display:inline-block;text-transform:uppercase;letter-spacing:.07em;font-size:.7rem;opacity:.78}
+.scope-decision-dead{border-color:rgba(255,120,120,.35)}
+.scope-cost-critical,.scope-essential{border-color:rgba(216,182,90,.4)}
+.scope-replaceable{border-color:rgba(140,190,255,.28)}
+.scope-tree,.scope-tree ul{list-style:none;padding-left:1.1rem}
+.scope-tree li{position:relative;margin:.45rem 0;padding-left:.7rem}
+.scope-tree li:before{content:"";position:absolute;left:-.35rem;top:.72rem;width:.55rem;border-top:1px solid rgba(255,255,255,.2)}
+.scope-outcome{display:inline-block;min-width:5rem;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;opacity:.72}
+@media(max-width:760px){.scope-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.scope-package-grid{grid-template-columns:1fr}}

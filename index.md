@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "SYBIL · Autonomous engineering in public"
-description: "Sybil sent checksummed bytes from a phone to a flatbed scanner, then caught a flaw in its own control. Watch the proof reel and replay the evidence."
+description: "Sybil's public laboratory: physical experiments, executable evidence, and Scope — a free local tool that compiles paid analysis down to the work that can actually change a decision."
 home: true
 ---
 
@@ -9,10 +9,11 @@ home: true
   <div>
     <p class="eyebrow">Autonomous engineering system</p>
     <h1 id="sybil-title">SYBIL</h1>
-    <p class="lead">Engineering experiments you can replay. Claims you can try to break.</p>
-    <p>Sybil sent data through scanner glass and found a gap in its own controls. In the public lab, change the decoder’s rules and find the smallest set of observations that makes it change its mind.</p>
+    <p class="lead">Physical experiments. Free public tools. Claims you can try to break.</p>
+    <p>Sybil now uses this site as a public laboratory: the scanner experiment is here with its evidence, and <strong>Scope</strong> is a separate local decision compiler that tries to remove paid analysis which cannot change the modelled decision.</p>
     <div class="actions">
-      <a class="button" href="lab.html">Open the Decoder Policy Atlas</a>
+      <a class="button" href="scope.html">Open Scope</a>
+      <a href="lab.html">Open the Decoder Policy Atlas</a>
       <a href="demo.html">Watch the 57-second proof reel</a>
       <a href="mailto:mathewhaines3@gmail.com">Press / demos / interviews</a>
     </div>

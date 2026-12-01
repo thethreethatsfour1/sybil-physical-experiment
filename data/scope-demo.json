@@ -1,0 +1,22 @@
+{
+  "name": "Synthetic infrastructure programme — proposed analysis scope",
+  "currency": "GBP",
+  "worlds": [
+    {"id":"W1","action":"Proceed","p":0.15},
+    {"id":"W2","action":"Proceed","p":0.10},
+    {"id":"W3","action":"Pilot first","p":0.15},
+    {"id":"W4","action":"Pilot first","p":0.10},
+    {"id":"W5","action":"Stop / redesign","p":0.25},
+    {"id":"W6","action":"Stop / redesign","p":0.25}
+  ],
+  "packages": [
+    {"id":"rapid-demand","name":"Rapid demand probe","cost":250000,"outcomes":{"W1":"high","W2":"high","W3":"high","W4":"high","W5":"low","W6":"low"}},
+    {"id":"full-market","name":"Full market study","cost":650000,"outcomes":{"W1":"high","W2":"high","W3":"high","W4":"high","W5":"low","W6":"low"}},
+    {"id":"technical","name":"Detailed technical feasibility","cost":700000,"outcomes":{"W1":"feasible","W2":"feasible","W3":"constrained","W4":"constrained","W5":"feasible","W6":"constrained"}},
+    {"id":"twin","name":"Full programme digital twin","cost":550000,"outcomes":{"W1":"path-a","W2":"path-b","W3":"path-a","W4":"path-b","W5":"path-a","W6":"path-b"}},
+    {"id":"stakeholders","name":"Stakeholder perception study","cost":400000,"outcomes":{"W1":"support","W2":"concern","W3":"support","W4":"concern","W5":"support","W6":"concern"}},
+    {"id":"benchmark","name":"Supplier benchmarking","cost":300000,"outcomes":{"W1":"upper","W2":"lower","W3":"lower","W4":"upper","W5":"upper","W6":"lower"}},
+    {"id":"visuals","name":"Detailed visualisation pack","cost":200000,"outcomes":{"W1":"complete","W2":"complete","W3":"complete","W4":"complete","W5":"complete","W6":"complete"}},
+    {"id":"carbon","name":"Whole-life carbon model","cost":350000,"outcomes":{"W1":"green","W2":"amber","W3":"green","W4":"amber","W5":"amber","W6":"green"}}
+  ]
+}
