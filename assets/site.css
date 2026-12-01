@@ -44,3 +44,12 @@ pre { overflow: auto; padding: 1rem; background: #e8ede3; }
 code { overflow-wrap: anywhere; }
 footer { border-top: 1px solid var(--line); border-bottom: 0; font-size: .95rem; }
 @media (max-width: 48rem) { .hero { grid-template-columns: 1fr; } }
+
+[data-claim-workbench] { margin: 2rem 0; border: 1px solid var(--line); padding: clamp(.7rem, 3vw, 1.5rem); min-width: 0; }
+[data-claim-workbench] legend { color: var(--accent); font-weight: 650; }
+[data-claim-workbench] select { font: inherit; margin-inline-start: .4rem; }
+.workbench-options { display: flex; flex-wrap: wrap; gap: .3rem 1rem; border: 0; padding: .5rem 0 0; }
+.workbench-options label { white-space: normal; }
+[data-claim-workbench] [role=status] { padding: .8rem 1rem; background: #e8ede3; border-inline-start: 3px solid var(--accent); }
+[data-claim-workbench] caption { text-align: left; font-weight: 650; }
+[data-claim-workbench] summary { cursor: pointer; margin-top: 1rem; }

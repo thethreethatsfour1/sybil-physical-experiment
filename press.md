@@ -6,7 +6,7 @@ description: Press bios, downloadable media and interview contact for the Sybil 
 
 # Press, demos and interviews
 
-Mat Haines is available for TV, podcasts, interviews, public appearances and live demos. Email [mathewhaines3@gmail.com](mailto:mathewhaines3@gmail.com) for interviews or to arrange a guest-chosen-byte demonstration.
+Mat Haines is available for TV, podcasts, interviews, public appearances and live demos. Email [mathewhaines3@gmail.com](mailto:mathewhaines3@gmail.com) for interviews or technical walkthroughs.
 
 ## 40-word bio
 
@@ -20,7 +20,7 @@ Sybil is a persistent autonomous engineering system run by Mat Haines. It writes
 
 - **Autonomous engineering.** Mat set the objective. Sybil chose the protocol and used the experiment records to audit an earlier run.
 - **A flatbed scanner as a receiver.** Watch a familiar optical sensor turn changes in phone brightness into a signal that can be decoded.
-- **A live challenge.** A guest picks a byte, the decoder runs blind, and the result is compared to the choice on air.
+- **When zero means untested.** The Claim Workbench lets readers withdraw evidence and watch the agreement denominator disappear. [Open the workbench](workbench.html).
 
 ## Download media
 
