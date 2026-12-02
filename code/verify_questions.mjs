@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { fixture, parse, solve } from '../assets/question-solver.mjs';
 
+// Independent oracle: budget feasibility over row arrays, and projected strings for fixed plans.
 function oracle({ outcomes, tests }) {
   const rows = outcomes.map((_, index) => index);
   function feasible(group, budget) {
@@ -12,6 +13,22 @@ function oracle({ outcomes, tests }) {
     });
   }
   let fixed = Infinity;
+  const expectedMemo = new Map();
+  function expected(group) {
+    if (group.length < 2) return 0;
+    const key = group.join(',');
+    if (expectedMemo.has(key)) return expectedMemo.get(key);
+    let best = Infinity;
+    for (let column = 0; column < tests.length; column++) {
+      const parts = [0, 1].map(bit => group.filter(i => outcomes[i][column] === bit));
+      if (parts.some(part => !part.length)) continue;
+      const cost = tests[column].cost
+        + parts.reduce((sum, part) => sum + part.length / group.length * expected(part), 0);
+      best = Math.min(best, cost);
+    }
+    expectedMemo.set(key, best);
+    return best;
+  }
   function enumerate(columns, next, spent) {
     if (spent >= fixed) return;
     if (new Set(outcomes.map(row => columns.map(i => row[i]).join(''))).size === rows.length) {
@@ -24,7 +41,7 @@ function oracle({ outcomes, tests }) {
   if (!Number.isFinite(fixed)) return null;
   let adaptive = 0;
   while (!feasible(rows, adaptive)) adaptive++;
-  return [adaptive, fixed];
+  return [adaptive, fixed, expected(rows)];
 }
 
 function check(model, expected = oracle(model)) {
@@ -33,7 +50,8 @@ function check(model, expected = oracle(model)) {
     assert(result.indistinguishable.length);
     return;
   }
-  assert.deepEqual([result.adaptive.cost, result.fixed.cost], expected);
+  assert.deepEqual([result.adaptive.cost, result.fixed.cost], expected.slice(0, 2));
+  assert(Math.abs(result.expected.cost - expected[2]) < 1e-9);
   assert(result.adaptive.cost <= result.fixed.cost);
   assert.equal(new Set(model.outcomes.map(row => result.fixed.tests.map(i => row[i]).join(''))).size, model.names.length);
   assert.equal(result.fixed.tests.reduce((sum, i) => sum + model.tests[i].cost, 0), result.fixed.cost);
@@ -63,7 +81,7 @@ for (let size = 2; size <= 4; size++) {
 }
 const headline = parse(fixture());
 const answer = oracle(headline);
-assert.deepEqual(answer, [4, 15]);
+assert.deepEqual(answer, [4, 15, 4]);
 check(headline, answer);
 for (let column = 0; column < 15; column++) {
   const projected = headline.outcomes.map(row => row.filter((_, i) => i !== column).join(''));
