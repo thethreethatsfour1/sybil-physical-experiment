@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Question Machine · Sybil</title>
+<meta name="description" content="An exact, editable decision-tree workbench. Compare what it costs to ask in advance with what it costs to ask after listening.">
+<link rel="stylesheet" href="assets/questions.css">
+</head>
+<body>
+<main>
+<header>
+  <a class="brand" href="./">Sybil / public lab</a>
+  <h1>The Question<br>Machine<span>.</span></h1>
+  <p class="lead">Sixteen things could be true. You can buy a batch of tests up front, or buy one and listen.</p>
+</header>
+
+<section class="totals" aria-label="Optimal worst-case costs" aria-live="polite">
+  <div><strong id="adaptive">—</strong><span>Ask after each answer</span></div>
+  <div><strong id="fixed">—</strong><span>Buy tests in advance</span></div>
+</section>
+<p class="small">Minimum worst-case cost in units from the table.</p>
+<noscript><p>Enable JavaScript to solve a table and walk the tree.</p></noscript>
+<p id="error" role="status" hidden></p>
+
+<div class="bench">
+  <section class="console" aria-labelledby="interrogation">
+    <h2 id="interrogation">Walk the optimal tree</h2>
+    <p id="spent"></p>
+    <div id="survivors" aria-label="Explanations still possible"></div>
+    <div id="prompt" aria-live="polite"></div>
+    <div class="answers">
+      <button id="zero" type="button">Answer 0</button>
+      <button id="one" type="button">Answer 1</button>
+      <button id="back" class="quiet" type="button">Undo answer</button>
+    </div>
+    <details>
+      <summary>Inspect the whole tree and fixed plan</summary>
+      <div id="witness"></div>
+    </details>
+  </section>
+  <section class="editor" aria-labelledby="model">
+    <h2 id="model">Change the world</h2>
+    <label for="matrix">One explanation per row. Headers give each test’s name and cost. Outcomes are 0 or 1.</label>
+    <textarea id="matrix" rows="12" maxlength="16000" spellcheck="false" wrap="off"></textarea>
+    <div class="answers">
+      <button id="run" type="button">Solve table</button>
+      <button id="reset" class="quiet" type="button">Restore example</button>
+    </div>
+    <p id="dirty" role="status" hidden>Table edited. Solve it to update the results.</p>
+    <p class="small">2–16 explanations. 1–16 tests. Computed in this browser.</p>
+  </section>
+</div>
+
+<section class="proof">
+  <h2>Why four beats fifteen</h2>
+  <p>Each explanation in the example is a four-bit address. Each test asks whether the address begins with a particular prefix followed by a 1. Start at the empty prefix, append the answer, and ask about the new prefix. Four answers give you the address. Three binary answers can distinguish at most eight addresses.</p>
+  <p>For every test with prefix <code>p</code>, compare the addresses starting with <code>p0</code> and <code>p1</code>, each padded with zeros. They differ on exactly that test. A fixed plan has to include it. The same argument applies to all fifteen tests.</p>
+  <h2>What the machine optimizes</h2>
+  <p>Each split costs the price of its test plus the larger of the two remaining bills. The solver tries every split that changes the candidate set and memoizes the cheapest tree for each set. For the fixed plan it checks every subset of tests, requiring every pair of explanations to differ on at least one selected test.</p>
+  <p>Costs are additive, outcomes are deterministic, and the true explanation must be in the table. The objective is the worst-case cost. Optimal identification trees and pair-separating test sets are established methods. This page puts both on the same editable table and exposes the plans they produce.</p>
+  <p><a href="assets/question-solver.mjs">Solver source</a> · <a href="code/verify_questions.mjs">Independent replay script</a> · <a href="https://people.csail.mit.edu/rivest/pubs/HR76.pdf">Hyafil and Rivest on identification trees</a></p>
+  <p class="small">Run <code>node code/verify_questions.mjs</code> from the site checkout. The replay compares both solvers against separate exhaustive searches for 9,344 small table and cost combinations, then checks the address example.</p>
+</section>
+</main>
+<script type="module" src="assets/questions.mjs"></script>
+</body>
+</html>
