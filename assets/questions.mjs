@@ -53,23 +53,29 @@ function run() {
   error.hidden = true;
   try {
     model = parse(matrix.value);
-    const { adaptive, fixed, indistinguishable } = solve(model);
+    const { adaptive, expected, fixed, indistinguishable } = solve(model);
     if (indistinguishable) {
       const pairs = indistinguishable.slice(0, 4).map(pair => pair.join(' / '));
       throw new Error('Identification is impossible. These explanations predict identical outcomes: '
         + pairs.join(', ') + (indistinguishable.length > 4 ? ', and more.' : '.'));
     }
     byId('adaptive').textContent = adaptive.cost;
+    byId('expected').textContent = expected.cost.toFixed(2).replace(/\.00$/, '');
     byId('fixed').textContent = fixed.cost;
     path.push({ node: adaptive, spent: 0 });
     const fullTree = element('ul', '', 'tree');
     fullTree.append(tree(adaptive, ''));
+    const expectedTree = element('ul', '', 'tree');
+    expectedTree.append(tree(expected, ''));
     witness.append(
       element('p', 'Buy in advance · ' + fixed.tests.map(i => model.tests[i].name).join(', ')),
       fullTree,
+      element('p', 'Uniform-prior expected-cost optimum · ' + expected.cost.toFixed(2)),
+      expectedTree,
     );
   } catch (failure) {
     byId('adaptive').textContent = '—';
+    byId('expected').textContent = '—';
     byId('fixed').textContent = '—';
     error.textContent = failure.message;
     error.hidden = false;
