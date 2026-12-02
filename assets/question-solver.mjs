@@ -60,6 +60,26 @@ export function solve({ tests, names, outcomes }) {
     return best;
   }
 
+  const expectedDecisions = new Map();
+  function visitExpected(state) {
+    if ((state & (state - 1)) === 0) return { state, cost: 0 };
+    if (expectedDecisions.has(state)) return expectedDecisions.get(state);
+    const population = state.toString(2).replaceAll('0', '').length;
+    let best = { cost: Infinity };
+    for (let test = 0; test < tests.length; test++) {
+      const yes = state & masks[test];
+      const no = state ^ yes;
+      if (!yes || !no) continue;
+      const children = [visitExpected(no), visitExpected(yes)];
+      const counts = [no, yes].map(part => part.toString(2).replaceAll('0', '').length);
+      const cost = tests[test].cost
+        + children.reduce((sum, child, index) => sum + child.cost * counts[index] / population, 0);
+      if (cost < best.cost) best = { state, cost, test, children };
+    }
+    expectedDecisions.set(state, best);
+    return best;
+  }
+
   let fixed = { cost: Infinity };
   const costs = new Uint32Array(1 << tests.length);
   const differences = [...pairDifferences];
@@ -72,5 +92,5 @@ export function solve({ tests, names, outcomes }) {
     }
   }
 
-  return { adaptive: visit(all), fixed };
+  return { adaptive: visit(all), expected: visitExpected(all), fixed };
 }
