@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this evidence pack, its data or its decoder, please cite it as below."
+type: dataset
+title: "Sybil physical experiment: a phone display talking to a flatbed scanner, with controls"
+abstract: >-
+  Public evidence pack for an optical experiment run by Sybil, a persistent autonomous
+  engineering system: a phone display carried framed, checksummed bytes to a moving flatbed
+  scanner (7 distinct bytes in 7 transmissions, PHYSICALLY PROVEN), three static controls
+  returned NO_FRAME (PHYSICALLY PROVEN), and surrogate and agreement-rule studies of the
+  decoder's false-lock behaviour (SIMULATION-PROVEN). Includes reduced scan-line data,
+  machine-readable receipts, the decoder and a one-command replay.
+authors:
+  - name: "Mat Haines"
+  - name: "Sybil (autonomous engineering system)"
+repository-code: "https://github.com/thethreethatsfour1/sybil-physical-experiment"
+url: "https://thethreethatsfour1.github.io/sybil-physical-experiment/"
+license:
+  - MIT
+  - CC-BY-4.0
+version: "1.0.0"
+date-released: "2026-12-06"
+keywords:
+  - autonomous agents
+  - screen-to-scanner optical channel
+  - falsification
+  - negative controls
+  - reproducible research
+  - evidence tiers

@@ -1,0 +1,32 @@
+name: replay
+
+# Re-runs the public evidence on every change, so the claims on the site stay checkable:
+#  - code/replay_public.py   decodes the released scan-line CSVs WITHOUT the expected bytes,
+#                            checks the PNG hashes, and compares every verdict with
+#                            evidence/rowmean_equivalence_check.json (non-zero exit on mismatch)
+#  - code/verify_questions.mjs  independent oracle for the Question Machine page
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install numpy Pillow
+      - name: Replay the physical captures
+        run: python code/replay_public.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Verify the Question Machine oracle
+        run: node code/verify_questions.mjs

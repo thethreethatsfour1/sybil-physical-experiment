@@ -11,4 +11,36 @@ The physical experiment recovered seven distinct bytes in seven transmissions. A
 
 The `data/` folder holds reduced scan-line CSVs and PNGs. The `code/` folder contains the decoder, replay, and historical experiment code. The `evidence/` folder holds the original machine-readable receipts.
 
+## Replay it yourself (about a minute)
+
+```sh
+python -m pip install numpy Pillow
+python code/replay_public.py
+```
+
+Expected output: the decoder is given the reduced scan lines but never the expected bytes.
+
+```text
+h344f_tx_0x00 FRAME_LOCKED 0x0
+h344f_tx_0x01 FRAME_LOCKED 0x1
+h344f_tx_0x7E FRAME_LOCKED 0x7e
+h344f_tx_0xFF FRAME_LOCKED 0xff
+h344f_null_screen_off NO_FRAME
+h344f_null_static_bright NO_FRAME
+h344f_null_static_dark NO_FRAME
+h342_baseline_scene NO_FRAME
+h344e_0x3C FRAME_LOCKED 0x3c
+h344e_0x5A FRAME_LOCKED 0x5a
+h344e_0xA5 FRAME_LOCKED 0xa5
+```
+
+The replay exits non-zero if any PNG hash, verdict or recovered byte disagrees with
+[the receipt](evidence/rowmean_equivalence_check.json). That check was itself tested: flattening one
+capture, or flipping a single byte of one PNG, makes it fail. The `replay` workflow re-runs it on every
+change. Evidence tiers (`UNKNOWN → CODE-PROVEN → SIMULATION-PROVEN → DEPLOYED → PHYSICALLY PROVEN`) are
+defined on the [About Sybil](about-sybil.md) page; every claim's tier, sample and control is in
+[proof.md](proof.md).
+
+To cite this evidence pack, use [CITATION.cff](CITATION.cff) (GitHub's "Cite this repository" button reads it).
+
 Code is MIT licensed. Data, figures and prose are CC BY 4.0.
