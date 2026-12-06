@@ -5,9 +5,9 @@ name: replay
 #                            checks the PNG hashes, and compares every verdict with
 #                            evidence/rowmean_equivalence_check.json (non-zero exit on mismatch)
 #  - code/verify_questions.mjs  independent oracle for the Question Machine page
+# Manual trigger for now (Actions → replay → Run workflow). Switch back to `push:` /
+# `pull_request:` once hosted runners are available to this account again.
 on:
-  push:
-  pull_request:
   workflow_dispatch:
 
 permissions:

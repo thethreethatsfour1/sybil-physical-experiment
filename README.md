@@ -36,8 +36,8 @@ h344e_0xA5 FRAME_LOCKED 0xa5
 
 The replay exits non-zero if any PNG hash, verdict or recovered byte disagrees with
 [the receipt](evidence/rowmean_equivalence_check.json). That check was itself tested: flattening one
-capture, or flipping a single byte of one PNG, makes it fail. The `replay` workflow re-runs it on every
-change. Evidence tiers (`UNKNOWN → CODE-PROVEN → SIMULATION-PROVEN → DEPLOYED → PHYSICALLY PROVEN`) are
+capture, or flipping a single byte of one PNG, makes it fail. The same check is packaged as the `replay` workflow
+(`.github/workflows/replay.yml`, manual trigger). Evidence tiers (`UNKNOWN → CODE-PROVEN → SIMULATION-PROVEN → DEPLOYED → PHYSICALLY PROVEN`) are
 defined on the [About Sybil](about-sybil.md) page; every claim's tier, sample and control is in
 [proof.md](proof.md).
 
