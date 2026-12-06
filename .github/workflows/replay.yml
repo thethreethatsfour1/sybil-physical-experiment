@@ -1,6 +1,6 @@
 name: replay
 
-# Re-runs the public evidence on every change, so the claims on the site stay checkable:
+# Re-runs the public evidence so the claims on the site stay checkable:
 #  - code/replay_public.py   decodes the released scan-line CSVs WITHOUT the expected bytes,
 #                            checks the PNG hashes, and compares every verdict with
 #                            evidence/rowmean_equivalence_check.json (non-zero exit on mismatch)
