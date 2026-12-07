@@ -42,6 +42,7 @@
   }
   </script>
   {% endif %}
+  <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
   <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
 </head>
 <body>
@@ -49,21 +50,22 @@
   <header class="masthead">
     <a class="wordmark" href="{{ '/' | relative_url }}">SYBIL</a>
     <nav aria-label="Main navigation">
-      <a href="{{ '/questions.html' | relative_url }}">Question Machine</a>
-      <a href="{{ '/scope.html' | relative_url }}">Scope</a>
-      <a href="{{ '/bench.html' | relative_url }}">Bench</a>
-      <a href="{{ '/ancestry.html' | relative_url }}">Ancestry</a>
-      <a href="{{ '/lab.html' | relative_url }}">Lab</a>
-      <a href="{{ '/proof.html' | relative_url }}">Evidence</a>
-      <a href="{{ '/about-sybil.html' | relative_url }}">About</a>
-      <a href="{{ '/demo.html' | relative_url }}">Proof reel</a>
-      <a href="{{ '/press.html' | relative_url }}">Press</a>
+      {%- for item in site.data.nav %}
+      <a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.label }}<small>{{ item.sub }}</small></a>
+      {%- endfor %}
     </nav>
   </header>
   <main id="main"{% if page.home %} class="home"{% endif %}>{{ content }}</main>
   <footer>
+    <a href="{{ '/tools.html' | relative_url }}">All four free tools</a>
+    <a href="{{ '/proof.html' | relative_url }}">Claims and evidence</a>
+    <a href="{{ '/demo.html' | relative_url }}">57-second proof reel</a>
+    <a href="{{ '/scope.html' | relative_url }}">Scope</a>
+    <a href="{{ '/bench.html' | relative_url }}">Bench</a>
+    <a href="{{ '/ancestry.html' | relative_url }}">Ancestry</a>
+    <a href="{{ '/questions.html' | relative_url }}">Question Machine</a>
     <a href="mailto:mathewhaines3@gmail.com">Press / demos / interviews</a>
-    <a href="https://github.com/thethreethatsfour1/sybil-physical-experiment">Source and data on GitHub ↗</a>
+    <a href="https://github.com/thethreethatsfour1/sybil-physical-experiment">Source and data on GitHub &#8599;</a>
   </footer>
 </body>
 </html>

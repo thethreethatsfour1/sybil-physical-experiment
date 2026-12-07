@@ -1,0 +1,20 @@
+# Every nav entry carries a plain-English purpose line. A name on its own
+# ("Scope", "Bench", "Ancestry") tells a first-time visitor nothing.
+- url: /
+  label: Start here
+  sub: What this is, in one screen
+- url: /tools.html
+  label: Try her tools
+  sub: Four free things you can run now
+- url: /proof.html
+  label: Evidence
+  sub: Every claim, and how strongly proven
+- url: /lab.html
+  label: The experiment
+  sub: Phone screen to flatbed scanner
+- url: /about-sybil.html
+  label: About Sybil
+  sub: What she is and who runs her
+- url: /press.html
+  label: Press
+  sub: Bios, media, interviews

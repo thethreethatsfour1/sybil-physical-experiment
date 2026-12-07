@@ -43,3 +43,15 @@ summary { cursor: pointer; }
 .proof h2 { margin-top: 2rem; }
 #error { color: #ffbc9b; overflow-wrap: anywhere; }
 @media (max-width: 48rem) { .bench { grid-template-columns: 1fr; } }
+
+/* Site navigation strip, in this page's own palette (added 2026-12-07 so the
+   Question Machine is no longer a dead end for anyone who arrives from the nav). */
+.sitenav { display: flex; flex-wrap: wrap; align-items: flex-start; gap: .5rem 1.1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
+.sitenav a { display: grid; gap: .1rem; line-height: 1.2; font: 650 .88rem/1.2 system-ui, sans-serif; color: var(--ink); text-decoration: none; }
+.sitenav a:hover { text-decoration: underline; }
+.sitenav a small { font: 400 .7rem/1.25 system-ui, sans-serif; color: var(--muted); max-width: 9.5rem; }
+.sitenav .brand { color: var(--signal); align-self: center; }
+.purpose { margin: 1.4rem 0 0; font: .8rem var(--mono); text-transform: uppercase; letter-spacing: .13em; color: var(--signal); }
+header h1 { margin-top: .6rem; }
+.lead-sub { color: var(--muted); max-width: 38em; font-size: 1rem; }
+@media (max-width: 52rem) { .sitenav a small { display: none; } }

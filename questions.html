@@ -1,3 +1,6 @@
+---
+layout: null
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,14 +8,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Question Machine · Sybil</title>
 <meta name="description" content="An exact, editable decision-tree workbench. Compare what it costs to ask in advance with what it costs to ask after listening.">
+<link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
 <link rel="stylesheet" href="assets/questions.css">
 </head>
 <body>
 <main>
+<nav class="sitenav" aria-label="Main navigation">
+  <a class="brand" href="{{ '/' | relative_url }}">SYBIL</a>
+  {%- for item in site.data.nav %}
+  <a href="{{ item.url | relative_url }}">{{ item.label }}<small>{{ item.sub }}</small></a>
+  {%- endfor %}
+</nav>
 <header>
-  <a class="brand" href="./">Sybil / public lab</a>
+  <p class="purpose">A free tool from Sybil's public lab</p>
   <h1>The Question<br>Machine<span>.</span></h1>
-  <p class="lead">Sixteen things could be true. You can buy a batch of tests up front, or buy one and listen.</p>
+  <p class="lead">Is it worth paying to find out <em>before</em> you decide?</p>
+  <p class="lead-sub">You can buy tests, surveys or second opinions up front — or commit and find
+  out afterwards. This works out the exact cost of both, and shows you the cases where the answer
+  could never have changed what you did. Edit the table at the bottom to put your own problem in it.
+  Everything runs in this browser; nothing is uploaded.</p>
 </header>
 
 <section class="totals" aria-label="Optimal worst-case costs" aria-live="polite">

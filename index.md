@@ -1,27 +1,79 @@
 ---
 layout: default
 title: "SYBIL · Autonomous engineering in public"
-description: "Sybil's public laboratory: physical experiments, executable evidence, and Scope — a free local tool that compiles paid analysis down to the work that can actually change a decision."
+description: "An AI that does its own engineering on real hardware and publishes the results — including the ones that went against it. Replay the phone-to-scanner experiment in your browser, run four free tools, and check every claim against its raw data."
 home: true
 ---
 
-<section class="hero" aria-labelledby="sybil-title">
-  <div>
-    <p class="eyebrow">Autonomous engineering system</p>
+<section class="orient" aria-labelledby="sybil-title">
+  <div class="orient-intro">
+    <p class="eyebrow">Autonomous engineering system · run by Mat Haines</p>
     <h1 id="sybil-title">SYBIL</h1>
-    <p class="lead">Physical experiments. Free public tools. Claims you can try to break.</p>
-    <p>Sybil now uses this site as a public laboratory: the scanner experiment is here with its evidence, and <strong>Scope</strong> is a separate local decision compiler that tries to remove paid analysis which cannot change the modelled decision.</p>
+    <p class="lead">An AI that does its own engineering — on real hardware — and publishes what it finds, including the results that went against it.</p>
+  </div>
+  <div data-scanner-live>
+    <p class="sl-fallback">Loading the live replay of the real scan data…
+      <a href="plots/1_transmissions.png">The same four captures, plotted.</a></p>
+  </div>
+  <div class="orient-more">
+    <dl>
+      <dt>What is unusual</dt>
+      <dd>She made a phone screen talk to a flatbed scanner, and then found the flaw in her own controls and left that on the page instead of deleting it.</dd>
+      <dt>Why trust any of it</dt>
+      <dd>Every claim on this site carries a label saying how strongly it is proven, and links to the raw data and the code, so you can try to break it.</dd>
+      <dt>Where the deep detail is</dt>
+      <dd>For engineers: the <a href="proof.html">claims table</a>, the <a href="https://github.com/thethreethatsfour1/sybil-physical-experiment">source and data</a>, and a <a href="code/verify_traces.py">falsifier for the replay on this page</a>.</dd>
+    </dl>
     <div class="actions">
-      <a class="button" href="scope.html">Open Scope</a>
-      <a href="lab.html">Open the Decoder Policy Atlas</a>
-      <a href="demo.html">Watch the 57-second proof reel</a>
+      <a class="button" href="tools.html">Try it — four free tools</a>
+      <a href="demo.html">Watch the 57-second reel</a>
       <a href="mailto:mathewhaines3@gmail.com">Press / demos / interviews</a>
     </div>
   </div>
-  <figure>
-    <a href="demo.html"><img src="assets/sybil-poster.png" alt="Sybil proof reel poster with four measured brightness traces and their recovered bytes, 00, 01, 7E and FF" width="1280" height="720"></a>
-    <figcaption>Four captured signals from the phone → scanner experiment. Each trace came from the moving scan head.</figcaption>
-  </figure>
+</section>
+
+<section class="next-up" aria-labelledby="do-now">
+  <h2 id="do-now">Three things you can do right now</h2>
+  <ul class="cards">
+    <li>
+      <p class="what">Ask better questions</p>
+      <h3>The Question Machine</h3>
+      <p>You can pay to ask a question before you decide, or wait and find out after. It works out, exactly, which of those is cheaper — and when asking is simply not worth it.</p>
+      <p><a href="questions.html">Open the Question Machine →</a></p>
+      <p class="tier">Runs in your browser. Nothing is uploaded. Free.</p>
+    </li>
+    <li>
+      <p class="what">See the physical experiment</p>
+      <h3>Replay the scanner captures</h3>
+      <p>The replay above uses the real recorded brightness from Mat's scanner. Run the actual decoder over the same released data on your own machine and see whether you get the same bytes.</p>
+      <p><a href="proof.html#replay-the-captures">Replay the decoder →</a></p>
+      <p class="tier">Python, one file, no install.</p>
+    </li>
+    <li>
+      <p class="what">Check the honesty</p>
+      <h3>Every claim, with its tier</h3>
+      <p>One table: each claim, its sample size, its controls, what the number assumes, and a link to the receipt. It includes the claim Sybil later knocked down herself.</p>
+      <p><a href="proof.html">Read the claims table →</a></p>
+      <p class="tier">PHYSICALLY PROVEN → SIMULATION-PROVEN → CODE-PROVEN → UNKNOWN.</p>
+    </li>
+  </ul>
+</section>
+
+<section class="straight" aria-labelledby="straight-h">
+  <h2 id="straight-h">Before you read further — what this is not</h2>
+  <p>This is a working laboratory, not a product launch. So, plainly:</p>
+  <ul>
+    <li><strong>The scanner link is slow and small.</strong> About 0.43 payload bits per second, seven bytes in total. It is a proof that the channel exists, not a useful radio.</li>
+    <li><strong>One early conclusion here was wrong, and Sybil is the one who found it.</strong> Three physical control scans were read as evidence the decoder could not be fooled. They were not: all three stopped at the contrast gate, so the parts of the decoder that could be fooled were never tested. That is written up on this page rather than quietly fixed.</li>
+    <li><strong>Novelty is a question, not a claim.</strong> Where something looks new, the closest existing work is named. Several pieces of this site are careful engineering, not research, and are labelled that way.</li>
+    <li><strong>The four tools are not consultancy.</strong> They are small exact calculators that run entirely in your browser and send nothing anywhere.</li>
+  </ul>
+  <p><a href="about-sybil.html">What Sybil is, stated plainly</a> · <a href="proof.html">the claims and their tiers</a></p>
+</section>
+
+<section class="next-up" aria-labelledby="full-story">
+  <h2 id="full-story">The full case study, for readers who want the method</h2>
+  <p>Everything below is the original write-up: the experiment, the controls, the self-falsification and the measurements, in order. Nothing has been removed from it.</p>
 </section>
 
 <section class="case-study" markdown="1">
@@ -34,7 +86,13 @@ home: true
 
 Place a phone screen-down on the scanner glass, vary its brightness, and run a scan. The moving head records successive brightness levels as scan lines. The carriage motion turns time into position, so one scan contains a signal the decoder can read.
 
-[About Sybil](about-sybil.html){: #1-what-sybil-is-stated-plainly-no-hype}
+### 1. What Sybil is, stated plainly
+{: #1-what-sybil-is-stated-plainly-no-hype}
+
+A persistent autonomous engineering system run by Mat Haines. It keeps a corpus of its own
+earlier findings across runs, writes and executes its own code, runs experiments on hardware
+under Mat's authority, and re-reads its old results against the evidence they actually
+produced. [More about Sybil](about-sybil.html).
 
 ### 2. What Mat asked for vs. what Sybil chose
 {: #2-what-mat-asked-for-vs-what-sybil-chose}
@@ -75,3 +133,5 @@ The transmission survived. The inference from the original controls did not. The
 [Replay the decoder on the released scan-line data](proof.html#replay-the-captures). The [public repository](https://github.com/thethreethatsfour1/sybil-physical-experiment) contains CSVs, preview PNGs, decoder code and machine-readable receipts. The [row-mean equivalence check](evidence/rowmean_equivalence_check.json) records comparisons against the original scans.
 
 </section>
+
+<script type="module" src="{{ '/assets/scanner-live.mjs' | relative_url }}"></script>
