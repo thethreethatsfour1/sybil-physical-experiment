@@ -92,5 +92,21 @@ export function solve({ tests, names, outcomes }) {
     }
   }
 
-  return { adaptive: visit(all), expected: visitExpected(all), fixed };
+  // The page needs to answer "and what if I ask something else here?" at the visitor's CURRENT
+  // position. That is this same recursion and this same memo, so it is exported rather than
+  // reimplemented in the view: a probe that remodels its subject measures the probe.
+  function alternatives(state) {
+    const out = [];
+    for (let test = 0; test < tests.length; test++) {
+      const yes = state & masks[test];
+      const no = state ^ yes;
+      if (!yes || !no) continue;
+      out.push({ test, name: tests[test].name, cost: tests[test].cost,
+        total: tests[test].cost + Math.max(visit(no).cost ?? visit(no), visit(yes).cost ?? visit(yes)) });
+    }
+    const best = out.reduce((m, o) => Math.min(m, o.total), Infinity);
+    return out.map((o) => ({ ...o, penalty: o.total - best })).sort((a, b) => a.penalty - b.penalty || a.name.localeCompare(b.name));
+  }
+
+  return { adaptive: visit(all), expected: visitExpected(all), fixed, alternatives };
 }

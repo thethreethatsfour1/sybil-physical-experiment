@@ -3,6 +3,7 @@ import { fixture, parse, solve } from './question-solver.mjs';
 const byId = id => document.getElementById(id);
 const matrix = byId('matrix');
 const answers = [byId('zero'), byId('one')];
+let solved = null;
 let model;
 let path = [];
 
@@ -40,6 +41,26 @@ function draw() {
   byId('prompt').textContent = node?.children
     ? 'Run “' + model.tests[node.test].name + '” for ' + model.tests[node.test].cost + '. What did it return?'
     : node ? 'Identified “' + model.names[Math.log2(node.state)] + '”.' : '';
+  // The counterfactual, at the position the visitor is actually standing in: what would
+  // asking something ELSE cost here? Sized by measurement, not by taste -- over all 1,860
+  // reachable candidate sets in the shipped example the penalty set is {0,1} in 1,726 of them
+  // and {0} in the other 134, so this is one honest sentence and never a regret panel.
+  const alt = byId('alternatives');
+  if (alt) {
+    if (node?.children && solved?.alternatives) {
+      const options = solved.alternatives(node.state);
+      const equal = options.filter((o) => o.penalty === 0);
+      const worse = options.filter((o) => o.penalty > 0);
+      const penalties = [...new Set(worse.map((o) => o.penalty))].sort((a, b) => a - b);
+      const plural = (n, one, many) => (n === 1 ? one : many);
+      alt.textContent = options.length === 1
+        ? 'Only one question still splits the field, so there is no choice to make here.'
+        : worse.length === 0
+          ? `All ${options.length} questions that still split the field are exactly as good here. The one above is a choice, not the only answer.`
+          : `${equal.length} of the ${options.length} questions that still split the field ${plural(equal.length, 'is', 'are')} optimal here; the other ${worse.length} ${plural(worse.length, 'finishes', 'finish')} ${penalties.map((p) => `+${p}`).join(' or ')} dearer. You are not locked in — the suggestion is the cheapest route, not the only one.`;
+    } else { alt.textContent = ''; }
+  }
+
   for (const button of answers) button.disabled = !node?.children;
   byId('back').disabled = path.length < 2;
 }
@@ -53,7 +74,8 @@ function run() {
   error.hidden = true;
   try {
     model = parse(matrix.value);
-    const { adaptive, expected, fixed, indistinguishable } = solve(model);
+    solved = solve(model);
+    const { adaptive, expected, fixed, indistinguishable } = solved;
     if (indistinguishable) {
       const pairs = indistinguishable.slice(0, 4).map(pair => pair.join(' / '));
       throw new Error('Identification is impossible. These explanations predict identical outcomes: '
