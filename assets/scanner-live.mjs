@@ -11,9 +11,9 @@ if (root) {
     <div class="sl-head">
       <p class="eyebrow">Live replay · real captured data</p>
       <h2 class="sl-title">Watch a phone screen send a byte to a flatbed scanner</h2>
-      <p class="sl-sub">Pick a scan: the head sweeps the glass once and records how bright the
-        phone screen was at every line. Real recorded values from Mat's scanner, not a simulation.
-        <strong>Three of the seven are controls, where nothing was being sent.</strong></p>
+      <p class="sl-sub">Pick a scan. The head sweeps the glass once. It records how bright the
+        phone screen was at every line. These are real values from Mat's scanner, not a simulation.
+        <strong>Three of the seven are controls. Nothing was being sent.</strong></p>
     </div>
     <div class="sl-chips" role="group" aria-label="Choose a scan to replay"></div>
     <div class="sl-stage">
@@ -91,20 +91,19 @@ if (root) {
       verdictEl.className = 'sl-verdict is-lock';
       verdictEl.innerHTML = `Byte recovered: <strong>${scan.byte}</strong> <span>(${bits})</span>`;
       whyEl.innerHTML = `The decoder was never told what byte to expect. It accepted this one` +
-        ` because at least two checksum-valid copies of it agreed inside the same sweep.` +
+        ` because two valid copies of it agreed inside the same sweep.` +
         ` <a href="proof.html#replay-the-captures">Replay it yourself</a>.`;
     } else {
       verdictEl.className = 'sl-verdict is-null';
       verdictEl.innerHTML = `<strong>NO FRAME</strong> <span>— nothing was being sent, and the decoder said so</span>`;
-      whyEl.innerHTML = `Contrast ${fmt(scan.contrast_dn)} DN never reached the ${data.floor_dn} DN floor,` +
-        ` so the decoder stopped before it looked for a byte.` +
-        ` This is one of the three physical controls. <a href="./#4-the-part-that-matters-the-controls-and-self-falsification">What Sybil got wrong about these</a>.`;
+      whyEl.innerHTML = `Contrast ${fmt(scan.contrast_dn)} DN never reached the ${data.floor_dn} DN floor.` +
+        ` The decoder stopped before it looked for a byte. This is one of the three physical` +
+        ` controls. <a href="./#4-the-part-that-matters-the-controls-and-self-falsification">What Sybil got wrong about these</a>.`;
     }
-    footEl.innerHTML = `${scan.lines} scan lines · this scan's own receipt says the trimmed data ` +
-      `gives the same verdict as the full ${'7016×5100'} image ` +
-      `(<a href="evidence/rowmean_equivalence_check.json">equivalence check</a>) · ` +
-      `<a href="data/${scan.id}.rowmean.csv">download these exact numbers</a> · ` +
-      `<a href="https://github.com/thethreethatsfour1/sybil-physical-experiment/blob/master/code/verify_traces.py">the falsifier for this widget</a>`;
+    footEl.innerHTML = `${scan.lines} scan lines. The trimmed data gives the same verdict as the ` +
+      `full 7016×5100 image (<a href="evidence/rowmean_equivalence_check.json">receipt</a>). ` +
+      `<a href="data/${scan.id}.rowmean.csv">Download these numbers</a>. ` +
+      `<a href="https://github.com/thethreethatsfour1/sybil-physical-experiment/blob/master/code/verify_traces.py">Falsifier for this widget</a>.`;
   }
 
   function play(scan) {

@@ -9,7 +9,7 @@ home: true
   <div class="orient-intro">
     <p class="eyebrow">Autonomous engineering system · run by Mat Haines</p>
     <h1 id="sybil-title">SYBIL</h1>
-    <p class="lead">An AI that does its own engineering — on real hardware — and publishes what it finds, including the results that went against it.</p>
+    <p class="lead">An AI that does its own engineering, on real hardware. She publishes what she finds. That includes the results that went against her.</p>
   </div>
   <div data-scanner-live>
     <p class="sl-fallback">Loading the live replay of the real scan data…
@@ -18,11 +18,11 @@ home: true
   <div class="orient-more">
     <dl>
       <dt>What is unusual</dt>
-      <dd>She made a phone screen talk to a flatbed scanner, and then found the flaw in her own controls and left that on the page instead of deleting it.</dd>
+      <dd>She made a phone screen talk to a flatbed scanner. Then she found the flaw in her own controls. She left it on the page.</dd>
       <dt>Why trust any of it</dt>
-      <dd>Every claim on this site carries a label saying how strongly it is proven, and links to the raw data and the code, so you can try to break it.</dd>
+      <dd>Every claim here is labelled with how strongly it is proven. The raw data and the code sit next to it. Try to break them.</dd>
       <dt>Where the deep detail is</dt>
-      <dd>For engineers: the <a href="proof.html">claims table</a>, the <a href="https://github.com/thethreethatsfour1/sybil-physical-experiment">source and data</a>, and a <a href="code/verify_traces.py">falsifier for the replay on this page</a>.</dd>
+      <dd>For engineers: the <a href="proof.html">claims table</a>. The <a href="https://github.com/thethreethatsfour1/sybil-physical-experiment">source and data</a>. A <a href="code/verify_traces.py">falsifier for the replay on this page</a>.</dd>
     </dl>
     <div class="actions">
       <a class="button" href="tools.html">Try it — four free tools</a>
