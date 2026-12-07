@@ -156,3 +156,25 @@ table.board-moves tr.move-note td{opacity:.85;font-size:.85rem}
 input[type=range].board-margin{width:100%;max-width:18rem}
 @media(max-width:760px){.board-rank{align-items:flex-start}[data-bench-board] .cell{min-width:2rem;min-height:2rem}}
 @media(prefers-reduced-motion:reduce){[data-bench-board] *{transition:none!important;animation:none!important}}
+/* Scope separation grid — rows are purchases, columns are the pairs of worlds that must be
+   told apart. An empty row is wasted money; an unseparated column is an undecidable decision. */
+[data-scope-grid]{margin:1.2rem 0 2rem}
+table.sep-grid{width:100%;border-collapse:collapse;font-size:.9rem}
+table.sep-grid caption{text-align:left;font-weight:650;padding-bottom:.4rem}
+table.sep-grid th,table.sep-grid td{border:1px solid var(--line);padding:.3rem .35rem;vertical-align:middle}
+table.sep-grid thead th{font-size:.72rem;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;text-align:center;line-height:1.1}
+table.sep-grid thead th span{display:block}
+table.sep-grid thead th.pair-open{background:#f6d9cf;color:#7a2a0f}
+table.sep-grid tbody th{text-align:left;font-weight:500;min-width:13rem}
+table.sep-grid tbody th label{display:flex;gap:.4rem;align-items:baseline;font-weight:650}
+table.sep-grid .pkg-meta{display:block;font-size:.76rem;opacity:.75;padding-left:1.3rem}
+table.sep-grid td{text-align:center;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+table.sep-grid td.sep{background:#dde8df;color:#17503b;font-weight:700}
+table.sep-grid td.nosep{color:#9c9892}
+table.sep-grid tr.row-off{opacity:.5}
+table.sep-grid tr.row-off td.sep{background:#eef0ec;color:#6a736b;font-weight:400}
+table.sep-grid tr.row-dead tbody,table.sep-grid tr.row-dead th{color:#8a2f12}
+table.sep-grid tr.row-min th{box-shadow:inset 3px 0 0 #205843}
+[data-scope-grid] button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#eef0ec;color:inherit;padding:.4rem .7rem;border-radius:.3rem}
+[data-scope-grid] button:hover{border-color:var(--accent)}
+@media(max-width:760px){table.sep-grid{display:block;overflow-x:auto}table.sep-grid tbody th{min-width:10rem}}

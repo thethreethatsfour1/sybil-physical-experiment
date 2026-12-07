@@ -18,6 +18,25 @@ It does not generate a consultancy report. It tries to **delete, defer or condit
 
 Everything below runs locally in your browser. No login. No API key. Your model is not uploaded.
 
+### The grid is the argument. Tick a package off and watch a decision become impossible.
+
+Three actions over six worlds leave **twelve pairs of worlds that have to be told apart**. A work
+package is worth buying only where its answers differ across such a pair — that is the whole
+mechanism, so here it is as a grid rather than as a verdict you have to take on trust. Rows are
+what you could buy; columns are the pairs. **An empty row is money that cannot change a decision.
+An unseparated column is a decision you cannot make at any price.**
+
+<div data-scope-grid>
+  <div data-grid-table><p>Loading the grid…</p></div>
+  <p class="bench-verdict" data-grid-verdict></p>
+  <p role="status" aria-live="polite" data-grid-status></p>
+  <p>
+    <button type="button" data-grid-min>Select the cheapest set that still decides everything</button>
+    <button type="button" data-grid-all>Select the whole proposal</button>
+    <button type="button" data-grid-none>Clear</button>
+  </p>
+</div>
+
 <div class="scope-note">
 <strong>The model is the contract.</strong> You provide finite possible worlds, the action required in each world, proposed work packages, their possible outputs and their costs. Scope exact-searches that model; it does not invent utilities or hidden facts.
 </div>
@@ -61,6 +80,7 @@ Everything below runs locally in your browser. No login. No API key. Your model 
 </div>
 
 <script type="module" src="{{ '/assets/scope.mjs' | relative_url }}"></script>
+<script type="module" src="{{ '/assets/scope-grid-view.mjs' | relative_url }}"></script>
 
 ## What Scope is proving
 
