@@ -178,3 +178,30 @@ table.sep-grid tr.row-min th{box-shadow:inset 3px 0 0 #205843}
 [data-scope-grid] button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#eef0ec;color:inherit;padding:.4rem .7rem;border-radius:.3rem}
 [data-scope-grid] button:hover{border-color:var(--accent)}
 @media(max-width:760px){table.sep-grid{display:block;overflow-x:auto}table.sep-grid tbody th{min-width:10rem}}
+
+/* Ancestry — the source-column ledger */
+.anc-presets{display:flex;flex-wrap:wrap;gap:.4rem;margin:1rem 0 .6rem}
+.anc-presets button{font-size:.82rem;padding:.35rem .6rem}
+table.anc-ledger{width:100%;border-collapse:collapse;font-size:.9rem;margin:.4rem 0 1rem}
+table.anc-ledger th,table.anc-ledger td{border:1px solid rgba(255,255,255,.14);padding:.4rem .45rem;text-align:center;vertical-align:top}
+table.anc-ledger th[scope=row]{text-align:left;white-space:nowrap}
+table.anc-ledger thead th{font-weight:600}
+th.anc-shared-col{background:rgba(255,140,120,.13);border-color:#ff8c78}
+td.anc-shared-cell{background:rgba(255,140,120,.09)}
+.anc-src{display:block;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+.anc-colacts{display:block;margin:.2rem 0}
+.anc-colacts button{font-size:.72rem;padding:.15rem .35rem;margin:0 .1rem}
+.anc-colnote{display:block;font-size:.7rem;opacity:.72;font-weight:400}
+.anc-edgelabel{display:block;font-size:.72rem;opacity:.72;font-weight:400;white-space:normal;max-width:14rem}
+table.anc-ledger input[type=number]{width:3.6rem;text-align:center}
+.anc-pairs{list-style:none;padding:0;margin:.8rem 0}
+.anc-pairs li{padding:.4rem .6rem;margin:.3rem 0;border-left:3px solid rgba(255,255,255,.2);font-size:.92rem}
+.anc-ok{color:#78ffb4;font-weight:600}
+.anc-bad{color:#ff8c78;font-weight:600}
+table.anc-controls{width:100%;border-collapse:collapse;font-size:.88rem;margin:.6rem 0 1rem}
+table.anc-controls th,table.anc-controls td{border:1px solid rgba(255,255,255,.14);padding:.45rem .5rem;text-align:left;vertical-align:top}
+table.anc-controls th[scope=row]{font-weight:600;max-width:20rem}
+.anc-claim{display:block;font-size:.76rem;opacity:.75;font-weight:400;margin-top:.15rem}
+tr.anc-caught{background:rgba(255,140,120,.10)}
+[data-ancestry] textarea{width:100%;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.78rem}
+.anc-siblings{font-size:.86rem;opacity:.85;border-top:1px solid rgba(255,255,255,.14);padding-top:.8rem;margin-top:1.6rem}
