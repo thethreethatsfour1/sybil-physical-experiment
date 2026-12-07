@@ -126,3 +126,33 @@ footer { border-top: 1px solid var(--line); border-bottom: 0; font-size: .95rem;
 .bench-price{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;opacity:.7;font-size:.85rem}
 [data-bench] pre{max-height:22rem;overflow:auto;font-size:.78rem}
 [data-bench] ol{margin:.4rem 0 1rem}
+/* Bench board — the lattice is the primary surface. Colour is never the only carrier:
+   every cell also prints a badge glyph and its cost, and its accessible name says the rung. */
+[data-bench-board]{margin:1.2rem 0 1.6rem}
+ol[data-board-ranks]{list-style:none;margin:.6rem 0;padding:0;display:grid;gap:.22rem}
+.board-rank{display:flex;align-items:center;gap:.5rem;margin:0}
+.board-rank-n{flex:0 0 1.1rem;text-align:right;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.75rem;opacity:.55}
+.board-row{display:flex;flex-wrap:wrap;gap:.22rem}
+[data-bench-board] .cell{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;
+  min-width:2.3rem;min-height:2.3rem;padding:.1rem .2rem;border-radius:.3rem;cursor:pointer;
+  font:inherit;line-height:1.05;border:1px solid var(--line);background:#eef0ec;color:#2b2f2a}
+[data-bench-board] .cell .cell-badge{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.78rem}
+[data-bench-board] .cell .cell-cost{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.66rem;opacity:.75}
+[data-bench-board] .cell.rung0{background:#e6e3e1;color:#6a635f;border-color:#cdc7c3}
+[data-bench-board] .cell.rung1{background:#f3e4bd;color:#4a3c14;border-color:#d8b65a}
+[data-bench-board] .cell.rung2{background:#205843;color:#f3f7f2;border-color:#143a2b}
+[data-bench-board] .cell.here{outline:3px solid #b2451f;outline-offset:1px}
+[data-bench-board] .cell:focus-visible{outline:3px solid #205843;outline-offset:2px}
+.board-legend{display:flex;flex-wrap:wrap;gap:.35rem 1.1rem;font-size:.86rem;margin:.5rem 0}
+.board-legend .legend-item{display:inline-flex;align-items:center;gap:.35rem}
+.board-legend .cell{min-width:1.5rem;min-height:1.5rem;cursor:default}
+.board-legend .legend-note{display:block;flex-basis:100%;opacity:.8;font-size:.82rem}
+.board-standing{margin:.6rem 0 .3rem}
+table.board-moves{width:100%;font-size:.92rem}
+table.board-moves td,table.board-moves th{padding:.35rem .5rem}
+table.board-moves tr.move-worse th{color:#8a2f12}
+table.board-moves tr.move-better th{color:#17503b}
+table.board-moves tr.move-note td{opacity:.85;font-size:.85rem}
+input[type=range].board-margin{width:100%;max-width:18rem}
+@media(max-width:760px){.board-rank{align-items:flex-start}[data-bench-board] .cell{min-width:2rem;min-height:2rem}}
+@media(prefers-reduced-motion:reduce){[data-bench-board] *{transition:none!important;animation:none!important}}

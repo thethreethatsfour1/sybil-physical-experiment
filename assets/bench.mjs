@@ -1,11 +1,13 @@
 import {
-  solve, certify, verify, STEPS, STEP_LABELS, DEFAULT_INPUT, DEFAULT_PRICES, VERSION,
+  solve, certify, verify, evaluatePlan, STEPS, STEP_LABELS, DEFAULT_INPUT, DEFAULT_PRICES, VERSION,
 } from './bench-model.mjs';
+import { board, purchasesFrom, distanceToDefensible, cliff, planKey, RUNGS } from './bench-board.mjs';
 
 const root = document.querySelector('[data-bench]');
 if (root) {
   root.removeAttribute('disabled');
-  const q = (sel) => root.querySelector(sel);
+  // the board sits OUTSIDE the situation fieldset, so look in the page too
+  const q = (sel) => root.querySelector(sel) || document.querySelector(sel);
   const status = q('[data-status]');
   const num = (name) => Number(root.querySelector(`[name="${name}"]`).value);
   const flag = (name) => root.querySelector(`[name="${name}"]`).checked;
@@ -19,13 +21,106 @@ if (root) {
   const readPrices = () => Object.fromEntries(STEPS.map((k) => [k, num(`price_${k}`)]));
 
   let current = null;
+  let standing = null;      // the plan the visitor is standing on. null = follow the optimum.
+  let pinned = false;       // true once they have chosen a cell themselves
 
   const money = (n) => (n === null || n === undefined ? '—' : String(n));
+  const label = (steps) => (steps.length ? steps.map((s) => s).join(' + ') : 'buy nothing');
+
+  // ---- shareable state, in the URL, no server ----
+  const b64 = (s) => btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  const unb64 = (s) => atob(s.replace(/-/g, '+').replace(/_/g, '/'));
+  function writeHash() {
+    const payload = { i: readInput(), p: readPrices(), s: pinned ? standing : null };
+    history.replaceState(null, '', `#b=${b64(JSON.stringify(payload))}`);
+  }
+  function readHash() {
+    const m = /#b=([A-Za-z0-9\-_]+)/.exec(location.hash);
+    if (!m) return false;
+    try {
+      const p = JSON.parse(unb64(m[1]));
+      for (const [k, v] of Object.entries(p.i ?? {})) {
+        const el = root.querySelector(`[name="${k}"]`);
+        if (!el) continue;
+        if (el.type === 'checkbox') el.checked = Boolean(v); else el.value = String(v);
+      }
+      for (const [k, v] of Object.entries(p.p ?? {})) {
+        const el = root.querySelector(`[name="price_${k}"]`);
+        if (el) el.value = String(v);
+      }
+      if (typeof p.s === 'string') { standing = p.s; pinned = true; }
+      return true;
+    } catch { return false; }
+  }
+
+  // ---- the board ----
+  function drawBoard(cells, standKey) {
+    const ranks = q('[data-board-ranks]');
+    const byRank = [0, 1, 2, 3, 4, 5, 6].map((r) => cells.filter((c) => c.rank === r)
+      .sort((a, b) => a.cost - b.cost || a.key.localeCompare(b.key)));
+    ranks.innerHTML = byRank.map((row, r) => `
+      <li class="board-rank"><span class="board-rank-n" aria-hidden="true">${r}</span>
+        <span class="board-row" role="group" aria-label="${r} purchase${r === 1 ? '' : 's'}">${row.map((c) => `
+          <button type="button" class="cell rung${c.rung}${c.key === standKey ? ' here' : ''}"
+            data-cell="${c.key}" aria-pressed="${c.key === standKey}"
+            aria-label="${c.steps.length ? c.steps.map((s) => STEP_LABELS[s]).join(', ') : 'buy nothing'} — cost ${c.cost} — ${RUNGS[c.rung].name}"
+            title="${label(c.steps)} · cost ${c.cost} · ${RUNGS[c.rung].name}"
+          ><span class="cell-badge" aria-hidden="true">${RUNGS[c.rung].badge}</span><span class="cell-cost">${c.cost}</span></button>`).join('')}
+        </span></li>`).join('');
+    const counts = [0, 1, 2].map((r) => cells.filter((c) => c.rung === r).length);
+    q('[data-board-legend]').innerHTML = RUNGS.map((g, i) => `<span class="legend-item"><span class="cell rung${g.id}" aria-hidden="true"><span class="cell-badge">${g.badge}</span></span> <b>${counts[i]}</b> ${g.name}</span>`).join('')
+      + `<span class="legend-item legend-note">The fourth combination — evidence gone but the contrast still separating — occurred <b>0</b> times in 319,488 plan evaluations across 4,992 situations, so this is a three-rung ladder and not a 2×2.</span>`;
+  }
+
+  function drawMoves(cells, standKey) {
+    const me = cells.find((c) => c.key === standKey);
+    const moves = purchasesFrom(cells, standKey);
+    q('[data-standing]').innerHTML = me
+      ? `You are standing on <b>${label(me.steps)}</b> — cost <b>${me.cost}</b>, ${RUNGS[me.rung].name}.`
+        + (me.rung === 2 ? '' : (() => {
+          const d = distanceToDefensible(cells, standKey);
+          return d === null
+            ? ' <b>Nothing on this board is defensible at these settings</b>, so there is no number of purchases that fixes it — the margin or the policy has to move.'
+            : ` The nearest defensible plan is <b>${d} purchase${d === 1 ? '' : 's'}</b> away.`;
+        })())
+      : '';
+    const harmful = moves.filter((m) => !m.selling && m.worseOff).length;
+    q('[data-moves]').innerHTML = moves.map((m) => `<tr class="${m.worseOff ? 'move-worse' : m.betterOff ? 'move-better' : ''}">
+      <th scope="row">${m.selling ? 'Give up: ' : ''}${STEP_LABELS[m.buy]}</th>
+      <td>${m.delta >= 0 ? '+' : ''}${m.delta}</td>
+      <td>${m.worseOff ? '<b>takes a standing away from you</b>' : m.betterOff ? 'moves you up a rung' : 'changes nothing about your standing'} → ${RUNGS[m.to.rung].name}</td>
+      <td><button type="button" data-cell="${m.to.key}">stand here</button></td></tr>`).join('')
+      + `<tr class="move-note"><td colspan="4">${harmful} of the ${moves.filter((m) => !m.selling).length} purchases available from here would make you <b>worse off</b>. Across the whole board it is <b>38 of 192</b>. That is why this page prices every move instead of recommending one.</td></tr>`;
+  }
+
+  function drawCliff(input, prices, standKey) {
+    const c = cliff(input, prices, standKey);
+    const el = q('[data-cliff]');
+    if (c.anyFloor === null) {
+      el.innerHTML = `<b>At margin ${c.at} nothing on the board is defensible.</b> Raise it and watch the cells light up.`;
+      el.className = 'bench-verdict bad';
+      return;
+    }
+    const mine = c.mineFloor === null
+      ? 'The plan you are standing on is not defensible here at all.'
+      : `The plan you are standing on survives down to a declared margin of <b>${c.mineFloor}</b>; at <b>${c.mineFloor - 1}</b> it stops separating release from rework.`;
+    el.innerHTML = `${mine} The <em>whole board</em> goes dark below <b>${c.anyFloor}</b>. Drag the margin to see it happen.`;
+    el.className = 'bench-verdict';
+  }
 
   async function run() {
-    const result = solve(readInput(), readPrices());
+    const input = readInput(); const prices = readPrices();
+    const result = solve(input, prices);
     current = await certify(result);
     const o = result.optimum;
+    const cells = board(input, prices);
+    if (!pinned || !cells.some((c) => c.key === standing)) {
+      standing = o ? planKey(o.steps) : (cells.filter((c) => c.rung === 2)[0]?.key ?? planKey(result.doNothing.steps));
+    }
+
+    drawBoard(cells, standing);
+    drawMoves(cells, standing);
+    drawCliff(input, prices, standing);
 
     q('[data-verdict]').textContent = o
       ? `Cheapest valid route back to a decision: ${o.cost} units.`
@@ -33,7 +128,7 @@ if (root) {
     q('[data-verdict]').className = o ? 'bench-verdict ok' : 'bench-verdict bad';
 
     q('[data-plan]').innerHTML = o
-      ? o.steps.map((s) => `<li>${STEP_LABELS[s]} <span class="bench-price">${readPrices()[s]}</span></li>`).join('')
+      ? o.steps.map((s) => `<li>${STEP_LABELS[s]} <span class="bench-price">${prices[s]}</span></li>`).join('')
         || '<li>Nothing. Your existing evidence already supports the decision.</li>'
       : `<li>Every one of the ${result.planCount} plans fails. ${
         result.plans.filter((p) => p.obligations.length).length} leave an open obligation; the contrast itself aliases the two actions at this margin in ${
@@ -45,7 +140,7 @@ if (root) {
       ['Cheapest valid plan', money(o?.cost), o ? 'defensible' : 'none exists'],
     ].map(([k, v, note]) => `<tr><th scope="row">${k}</th><td>${v}</td><td>${note}</td></tr>`).join('');
 
-    const probe = o ?? result.outsidePackage;
+    const probe = evaluatePlan(input, standing ? standing.split('+') : [], prices);
     q('[data-evidence]').innerHTML = [
       ['Reading A still admissible', probe.admissible.A ? 'yes' : 'no — revoked by the change'],
       ['Reading B still admissible', probe.admissible.B ? 'yes' : 'no — revoked by the change'],
@@ -66,9 +161,20 @@ if (root) {
     q('[data-digest]').textContent = current.digest;
     q('[data-cert]').textContent = JSON.stringify(current, null, 2);
     status.textContent = `${result.readyCount} of ${result.planCount} plans are defensible. Recomputed in the browser; nothing left this page.`;
+    writeHash();
   }
 
   root.addEventListener('input', () => { run(); });
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-cell]');
+    if (!btn) return;
+    e.preventDefault();
+    standing = btn.getAttribute('data-cell'); pinned = true;
+    run();
+  });
+  q('[data-follow]')?.addEventListener('click', (e) => {
+    e.preventDefault(); pinned = false; run();
+  });
   q('[data-reset]')?.addEventListener('click', (e) => {
     e.preventDefault();
     for (const [k, v] of Object.entries({ ...DEFAULT_INPUT })) {
@@ -80,6 +186,7 @@ if (root) {
       const el = root.querySelector(`[name="price_${k}"]`);
       if (el) el.value = String(v);
     }
+    pinned = false;
     run();
   });
   q('[data-download]')?.addEventListener('click', (e) => {
@@ -107,5 +214,6 @@ if (root) {
     out.className = report.ok ? 'bench-verdict ok' : 'bench-verdict bad';
   });
 
+  readHash();
   run();
 }

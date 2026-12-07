@@ -1,19 +1,36 @@
 ---
 layout: default
 title: Bench
-description: Your reference standard changed. Which of your old measurements still count, what must be re-measured, and what is the cheapest route back to a release-or-rework decision. Runs in your browser, offline, free.
+description: Your reference standard changed. Walk the whole board of sixty-four requalification plans, not a form. Which of your old measurements still count, what must be re-measured, and what is the cheapest route back to a release-or-rework decision. Runs in your browser, offline, free.
 ---
 
 <p class="eyebrow">Free tool</p>
 
 # Bench
 
-**A calibration reference under you changed. Now what is still admissible, and what is the cheapest way back to a decision you can defend?**
+**A calibration reference under you changed. Here is every route back to a decision you can defend — all sixty-four of them at once.**
 
-Set your own situation below. The answer, the uncertainty arithmetic, the obligations it opens and the price of every route are computed in this page — no server, no account, no key, and nothing you type leaves the browser. Export the result and check it on your own machine with a 60-line script.
+This page does not hand you an answer. It draws the whole board: six things you could buy, so
+sixty-four plans, every one of them priced and standing somewhere on a three-rung ladder. You
+stand on one of them, you walk one purchase at a time, and the thing worth finding is not the
+cheapest plan — it is **the edge of the cliff you are standing on**. Everything is computed in
+this page: no server, no account, no key, nothing you type leaves the browser.
+
+<div data-bench-board>
+  <ol data-board-ranks aria-label="the sixty-four plans, by how many purchases they contain"><li>Loading the board.</li></ol>
+  <p class="board-legend" data-board-legend></p>
+  <p class="board-standing" data-standing></p>
+  <p class="bench-verdict" data-cliff></p>
+  <table class="board-moves">
+    <caption>One purchase from where you stand — and what each one does to your standing</caption>
+    <thead><tr><th scope="col">Move</th><th scope="col">Cost</th><th scope="col">What it does</th><th scope="col"></th></tr></thead>
+    <tbody data-moves></tbody>
+  </table>
+  <p><button type="button" data-follow>Put me back on the cheapest defensible plan</button></p>
+</div>
 
 <fieldset data-bench disabled>
-  <legend>Your situation</legend>
+  <legend>Your situation — the board above is drawn from this</legend>
 
   <div class="bench-grid">
     <label><input type="checkbox" name="revision" checked> The reference for reading <b>B</b> was revised or re-issued</label>
@@ -23,8 +40,8 @@ Set your own situation below. The answer, the uncertainty arithmetic, the obliga
   </div>
 
   <div class="bench-grid">
-    <label>Declared decision margin between release and rework
-      <input type="number" name="signal" value="8" min="0" max="40" step="1"></label>
+    <label>Declared decision margin between release and rework — <b>drag it and watch the board</b>
+      <input type="range" name="signal" value="8" min="0" max="20" step="1" class="board-margin"></label>
     <label>Shared correction loading on both readings
       <input type="number" name="loading" value="2" min="0" max="5" step="1"></label>
   </div>
@@ -72,6 +89,34 @@ Set your own situation below. The answer, the uncertainty arithmetic, the obliga
     <pre data-cert></pre>
   </details>
 </fieldset>
+
+## Why it is a board and not a form
+
+The interface was designed from the problem, and three measurements over this model decided its
+shape. They are in the page because they are the argument:
+
+- **38 of the 192 available purchases make you worse off.** Buying the outside package on top of
+  anything at all destroys your standing, because that package only stands alone; re-measuring B
+  without forking the reference is not buildable. A page that recommends a next step would be
+  recommending into that. This one prices every move and labels the ones that cost you something.
+- **52 of the 61 non-defensible plans have no single purchase that reaches defensible.** From most
+  of the board, "what should I buy next" has no answer, so the board tells you the distance instead
+  of inventing a step.
+- **The standing is a ladder of three rungs, not a 2×2.** Evidence gone *but* the contrast still
+  separating happened **0 times in 319,488 plan evaluations across 4,992 situations**. A quadrant
+  layout would have drawn a corner no visitor could ever occupy.
+
+Closest interface prior art, named rather than left for you to find: subjunctive interfaces and
+[Prospect](https://dl.acm.org/doi/10.1145/642611.642623) (parallel scenarios in one view),
+[Design Galleries](https://dl.acm.org/doi/10.1145/258734.258887) (a field of outcomes instead of a
+parameter form), [visual parameter space analysis](https://doi.org/10.1109/TVCG.2014.2346321),
+[UpSet](https://doi.org/10.1109/TVCG.2014.2346248) (set-combination matrices),
+[explorable explanations](https://worrydream.com/ExplorableExplanations/) (reactive prose),
+Hasse-diagram lattice views and ordinary sensitivity/tornado analysis. What we have not found
+elsewhere is the specific composition: a **cover-relation-walkable purchase lattice** whose cells
+carry a measured standing ladder, whose harmful purchases are named as harmful, and whose primary
+verb is *find the margin at which my own route dies*. We are not claiming that is new — its novelty
+state is **unknown**, and if you have seen it, we would rather know.
 
 ## Check it without trusting us
 
@@ -157,6 +202,7 @@ page, the model, the verifier and the prior art. [What Sybil is](about-sybil.htm
 [Evidence](proof.html) · [Source](https://github.com/thethreethatsfour1/sybil-physical-experiment)
 
 Model: [`assets/bench-model.mjs`]({{ '/assets/bench-model.mjs' | relative_url }}) ·
+Board: [`assets/bench-board.mjs`]({{ '/assets/bench-board.mjs' | relative_url }}) ·
 Page wiring: [`assets/bench.mjs`]({{ '/assets/bench.mjs' | relative_url }}) ·
 Verifier: [`code/verify_bench.mjs`](https://github.com/thethreethatsfour1/sybil-physical-experiment/blob/main/code/verify_bench.mjs)
 
