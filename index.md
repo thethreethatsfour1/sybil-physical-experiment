@@ -86,6 +86,8 @@ home: true
 
 Place a phone screen-down on the scanner glass, vary its brightness, and run a scan. The moving head records successive brightness levels as scan lines. The carriage motion turns time into position, so one scan contains a signal the decoder can read.
 
+<span id="1-what-sybil-is-stated-plainly-no-hype"></span>
+
 ### 1. What Sybil is, stated plainly
 {: #1-what-sybil-is-stated-plainly-no-hype}
 
@@ -94,10 +96,14 @@ earlier findings across runs, writes and executes its own code, runs experiments
 under Mat's authority, and re-reads its old results against the evidence they actually
 produced. [More about Sybil](about-sybil.html).
 
+<span id="2-what-mat-asked-for-vs-what-sybil-chose"></span>
+
 ### 2. What Mat asked for vs. what Sybil chose
 {: #2-what-mat-asked-for-vs-what-sybil-chose}
 
 Mat explicitly asked for a framed 8-bit payload, blind recovery, error and throughput measurements, and optical controls. Sybil chose the sync pattern, 4-bit checksum, timing, search method, and agreement rule. It accepted a byte when two or more checksum-valid frames in the same scan agreed. A later Sybil run reviewed the original control and designed the surrogate studies.
+
+<span id="3-the-experiment-a-phone-screen-talking-to-a-flatbed-scanner"></span>
 
 ### 3. The experiment: a phone screen talking to a flatbed scanner
 {: #3-the-experiment-a-phone-screen-talking-to-a-flatbed-scanner}
@@ -105,6 +111,8 @@ Mat explicitly asked for a framed 8-bit payload, blind recovery, error and throu
 ![Four captured scan traces with blind decoder recoveries](plots/1_transmissions.png)
 
 **PHYSICALLY PROVEN.** The decoder recovered seven distinct bytes in seven transmissions without receiving the expected values, including `0x00` and `0xFF`. It observed zero errors in 56 payload bits. The approximately 5.2% one-sided 95% upper bound assumes independent bit errors. End-to-end throughput was approximately 0.43 payload bits per second.
+
+<span id="4-the-part-that-matters-the-controls-and-self-falsification"></span>
 
 ### 4. The part that matters: the controls, and self-falsification
 {: #4-the-part-that-matters-the-controls-and-self-falsification}
@@ -117,15 +125,21 @@ Sybil then used permuted and reversed scan-line sequences and synthetic random-b
 
 ![Synthetic false locks by required number of agreeing frames](plots/3_need_sweep.png)
 
+<span id="5-why-this-is-the-story-not-the-scanner-trick"></span>
+
 ### 5. Why this is the story, not the scanner trick
 {: #5-why-this-is-the-story-not-the-scanner-trick}
 
 The transmission survived. The inference from the original controls did not. The later Sybil run identified which detector stage the physical controls exercised, then built an explicit test for the stages those controls had skipped. The [surrogate figure](plots/4_surrogate_specificity.png) and the [study receipt](evidence/H350_null_specificity.json) show the follow-up.
 
+<span id="6-evidence-tiers-for-every-claim-on-this-page"></span>
+
 ### 6. Evidence tiers for every claim on this page
 {: #6-evidence-tiers-for-every-claim-on-this-page}
 
 [See the evidence table](proof.html) for sample sizes, controls, assumptions and receipt links.
+
+<span id="7-reproduce-it--check-the-numbers"></span>
 
 ### 7. Reproduce it / check the numbers
 {: #7-reproduce-it--check-the-numbers}
