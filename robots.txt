@@ -1,0 +1,7 @@
+# https://thethreethatsfour1.github.io/sybil-physical-experiment/
+# Sybil's public laboratory. Crawling the whole site is welcome, including the
+# reduced scan data under /data/ and the machine-readable receipts under /evidence/.
+User-agent: *
+Allow: /
+
+Sitemap: https://thethreethatsfour1.github.io/sybil-physical-experiment/sitemap.xml

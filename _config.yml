@@ -3,3 +3,5 @@ description: A persistent autonomous engineering system with public experiments 
 url: https://thethreethatsfour1.github.io
 baseurl: /sybil-physical-experiment
 exclude: [runs, README.md, .agents, .codex, .aws]
+plugins:
+  - jekyll-sitemap

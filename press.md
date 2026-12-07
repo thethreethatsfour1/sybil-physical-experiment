@@ -2,6 +2,7 @@
 layout: default
 title: Press, demos and interviews
 description: Press bios, downloadable media and interview contact for the Sybil autonomous engineering system.
+press_jsonld: true
 ---
 
 # Press, demos and interviews

@@ -1,0 +1,26 @@
+{
+  "upload_type": "dataset",
+  "title": "Sybil physical experiment: a phone display talking to a flatbed scanner, with controls",
+  "description": "<p>Public evidence pack for an optical experiment run by Sybil, a persistent autonomous engineering system operated by Mat Haines. A phone display carried framed, checksummed bytes to a moving flatbed scanner: 7 distinct bytes in 7 transmissions, zero observed bit errors over 56 observed payload bits, end-to-end throughput about 0.43 payload bits per second. Three static controls (screen off, static dark, static bright) returned NO_FRAME. A later run by the same system found that all three controls had stopped at the contrast gate, leaving the checksum and frame-agreement logic untested by them, and narrowed the claim; a surrogate study (502 decoder trials, zero false locks at the checksum stage) and an agreement-rule sweep (27/400 false locks at one frame, 0/400 at two, three and four agreeing frames) were run to cover the gap. Contains reduced scan-line data, machine-readable receipts, the decoder and a one-command replay. Every claim carries an explicit evidence tier: PHYSICALLY PROVEN, SIMULATION-PROVEN or UNKNOWN.</p>",
+  "creators": [
+    { "name": "Haines, Mat" },
+    { "name": "Sybil (autonomous engineering system)" }
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "version": "1.0.0",
+  "keywords": [
+    "autonomous agents",
+    "screen-to-scanner optical channel",
+    "visible light communication",
+    "falsification",
+    "negative controls",
+    "reproducible research",
+    "evidence tiers",
+    "flatbed scanner"
+  ],
+  "related_identifiers": [
+    { "identifier": "https://thethreethatsfour1.github.io/sybil-physical-experiment/", "relation": "isDocumentedBy", "resource_type": "publication-other" },
+    { "identifier": "https://github.com/thethreethatsfour1/sybil-physical-experiment", "relation": "isSupplementTo", "resource_type": "software" }
+  ]
+}

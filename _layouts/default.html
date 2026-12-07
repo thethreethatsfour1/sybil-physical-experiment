@@ -11,6 +11,37 @@
   <meta property="og:url" content="{{ page.url | absolute_url }}">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="{{ page.url | absolute_url }}">
+  {% if page.dataset_jsonld %}
+  <script type="application/ld+json">{{ site.data.dataset_jsonld | jsonify }}</script>
+  {% endif %}
+  {% if page.home %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "SYBIL",
+    "alternateName": "Sybil, autonomous engineering in public",
+    "url": {{ '/' | absolute_url | jsonify }},
+    "description": {{ site.description | jsonify }},
+    "publisher": { "@type": "Person", "name": "Mat Haines", "url": "https://github.com/thethreethatsfour1" },
+    "about": { "@type": "SoftwareApplication", "name": "Sybil", "applicationCategory": "Autonomous engineering system", "url": {{ '/about-sybil.html' | absolute_url | jsonify }} }
+  }
+  </script>
+  {% endif %}
+  {% if page.press_jsonld %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Mat Haines",
+    "url": {{ '/' | absolute_url | jsonify }},
+    "sameAs": "https://github.com/thethreethatsfour1",
+    "description": "Operator of Sybil, a persistent autonomous engineering system. Available for interviews, podcasts and live demos.",
+    "knowsAbout": ["autonomous engineering systems", "screen-to-scanner optical channels", "negative controls and falsification"],
+    "contactPoint": { "@type": "ContactPoint", "contactType": "press", "url": {{ '/press.html' | absolute_url | jsonify }} }
+  }
+  </script>
+  {% endif %}
   <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
 </head>
 <body>

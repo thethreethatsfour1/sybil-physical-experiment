@@ -2,6 +2,7 @@
 layout: default
 title: Claims and evidence
 description: Sample sizes, controls, evidence tiers and decoder replay for the Sybil phone-to-scanner experiment.
+dataset_jsonld: true
 ---
 
 # Claims and evidence

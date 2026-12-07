@@ -1,0 +1,269 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "Sybil phone-display to flatbed-scanner optical channel: public evidence pack",
+  "description": "Public evidence pack for an optical experiment run by Sybil, a persistent autonomous engineering system: a phone display carried framed, checksummed bytes to a moving flatbed scanner (7 distinct bytes in 7 transmissions), three static controls returned NO_FRAME, and surrogate and agreement-rule studies measured the decoder's false-lock behaviour (502 surrogate trials, zero false locks at the checksum stage). Contains reduced scan-line data, machine-readable receipts, the decoder and a one-command replay. Each claim on the evidence page carries an explicit evidence tier: PHYSICALLY PROVEN, SIMULATION-PROVEN or UNKNOWN.",
+  "url": "https://thethreethatsfour1.github.io/sybil-physical-experiment/proof.html",
+  "sameAs": "https://github.com/thethreethatsfour1/sybil-physical-experiment",
+  "identifier": "https://github.com/thethreethatsfour1/sybil-physical-experiment",
+  "version": "1.0.0",
+  "datePublished": "2026-12-06",
+  "isAccessibleForFree": true,
+  "license": [
+    "https://opensource.org/licenses/MIT",
+    "https://creativecommons.org/licenses/by/4.0/"
+  ],
+  "creator": [
+    {
+      "@type": "Person",
+      "name": "Mat Haines",
+      "url": "https://github.com/thethreethatsfour1"
+    }
+  ],
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Mat Haines"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Sybil",
+      "applicationCategory": "Autonomous engineering system",
+      "url": "https://thethreethatsfour1.github.io/sybil-physical-experiment/about-sybil.html"
+    }
+  ],
+  "creditText": "Experiment designed, executed and later re-audited by Sybil, a persistent autonomous engineering system operated by Mat Haines.",
+  "publisher": {
+    "@type": "Person",
+    "name": "Mat Haines",
+    "email": "mathewhaines3@gmail.com"
+  },
+  "keywords": [
+    "autonomous agents",
+    "screen-to-scanner optical channel",
+    "visible light communication",
+    "falsification",
+    "negative controls",
+    "reproducible research",
+    "evidence tiers",
+    "flatbed scanner"
+  ],
+  "measurementTechnique": "Consumer flatbed document scanner used as a moving line-scan optical receiver; a phone display used as the transmitter; row-mean brightness extracted per scan line and decoded against framed, checksummed symbol hypotheses.",
+  "variableMeasured": [
+    {
+      "@type": "PropertyValue",
+      "name": "row-mean brightness",
+      "unitText": "DN (digital number, 8-bit scan level)"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "decoded byte"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "decoder verdict",
+      "description": "one of FRAME-accepted byte or NO_FRAME"
+    }
+  ],
+  "citation": "https://thethreethatsfour1.github.io/sybil-physical-experiment/proof.html",
+  "distribution": [
+    {
+      "@type": "DataDownload",
+      "name": "Complete evidence pack (repository snapshot)",
+      "contentUrl": "https://github.com/thethreethatsfour1/sybil-physical-experiment/archive/refs/heads/master.zip",
+      "encodingFormat": "application/zip"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "evidence/H344f_null.json",
+      "contentUrl": "https://thethreethatsfour1.github.io/sybil-physical-experiment/evidence/H344f_null.json",
+      "encodingFormat": "application/json"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "evidence/H350_null_specificity.json",
+      "contentUrl": "https://thethreethatsfour1.github.io/sybil-physical-experiment/evidence/H350_null_specificity.json",
+      "encodingFormat": "application/json"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "evidence/H350b_need_sweep.json",
+      "contentUrl": "https://thethreethatsfour1.github.io/sybil-physical-experiment/evidence/H350b_need_sweep.json",
+      "encodingFormat": "application/json"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "evidence/atlas-captures.json",
+      "contentUrl": "https://thethreethatsfour1.github.io/sybil-physical-experiment/evidence/atlas-captures.json",
+      "encodingFormat": "application/json"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "evidence/rowmean_equivalence_check.json",
+      "contentUrl": "https://thethreethatsfour1.github.io/sybil-physical-experiment/evidence/rowmean_equivalence_check.json",
+      "encodingFormat": "application/json"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "data/h342_baseline_scene.png",
+      "contentUrl": "https://thethreethatsfour1.github.io/sybil-physical-experiment/data/h342_baseline_scene.png",
+      "encodingFormat": "image/png"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "data/h342_baseline_scene.rowmean.csv",
+      "contentUrl": "https://thethreethatsfour1.github.io/sybil-physical-experiment/data/h342_baseline_scene.rowmean.csv",
+      "encodingFormat": "text/csv"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "data/h344e_0x3C.png",
+      "contentUrl": "https://thethreethatsfour1.github.io/sybil-physical-experiment/data/h344e_0x3C.png",
+      "encodingFormat": "image/png"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "data/h344e_0x3C.rowmean.csv",
+      "contentUrl": "https://thethreethatsfour1.github.io/sybil-physical-experiment/data/h344e_0x3C.rowmean.csv",
+      "encodingFormat": "text/csv"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "data/h344e_0x5A.png",
+      "contentUrl": "https://thethreethatsfour1.github.io/sybil-physical-experiment/data/h344e_0x5A.png",
+      "encodingFormat": "image/png"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "data/h344e_0x5A.rowmean.csv",
+      "contentUrl": "https://thethreethatsfour1.github.io/sybil-physical-experiment/data/h344e_0x5A.rowmean.csv",
+      "encodingFormat": "text/csv"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "data/h344e_0xA5.png",
+      "contentUrl": "https://thethreethatsfour1.github.io/sybil-physical-experiment/data/h344e_0xA5.png",
+      "encodingFormat": "image/png"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "data/h344e_0xA5.rowmean.csv",
+      "contentUrl": "https://thethreethatsfour1.github.io/sybil-physical-experiment/data/h344e_0xA5.rowmean.csv",
+      "encodingFormat": "text/csv"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "data/h344f_null_screen_off.png",
+      "contentUrl": "https://thethreethatsfour1.github.io/sybil-physical-experiment/data/h344f_null_screen_off.png",
+      "encodingFormat": "image/png"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "data/h344f_null_screen_off.rowmean.csv",
+      "contentUrl": "https://thethreethatsfour1.github.io/sybil-physical-experiment/data/h344f_null_screen_off.rowmean.csv",
+      "encodingFormat": "text/csv"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "data/h344f_null_static_bright.png",
+      "contentUrl": "https://thethreethatsfour1.github.io/sybil-physical-experiment/data/h344f_null_static_bright.png",
+      "encodingFormat": "image/png"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "data/h344f_null_static_bright.rowmean.csv",
+      "contentUrl": "https://thethreethatsfour1.github.io/sybil-physical-experiment/data/h344f_null_static_bright.rowmean.csv",
+      "encodingFormat": "text/csv"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "data/h344f_null_static_dark.png",
+      "contentUrl": "https://thethreethatsfour1.github.io/sybil-physical-experiment/data/h344f_null_static_dark.png",
+      "encodingFormat": "image/png"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "data/h344f_null_static_dark.rowmean.csv",
+      "contentUrl": "https://thethreethatsfour1.github.io/sybil-physical-experiment/data/h344f_null_static_dark.rowmean.csv",
+      "encodingFormat": "text/csv"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "data/h344f_tx_0x00.png",
+      "contentUrl": "https://thethreethatsfour1.github.io/sybil-physical-experiment/data/h344f_tx_0x00.png",
+      "encodingFormat": "image/png"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "data/h344f_tx_0x00.rowmean.csv",
+      "contentUrl": "https://thethreethatsfour1.github.io/sybil-physical-experiment/data/h344f_tx_0x00.rowmean.csv",
+      "encodingFormat": "text/csv"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "data/h344f_tx_0x01.png",
+      "contentUrl": "https://thethreethatsfour1.github.io/sybil-physical-experiment/data/h344f_tx_0x01.png",
+      "encodingFormat": "image/png"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "data/h344f_tx_0x01.rowmean.csv",
+      "contentUrl": "https://thethreethatsfour1.github.io/sybil-physical-experiment/data/h344f_tx_0x01.rowmean.csv",
+      "encodingFormat": "text/csv"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "data/h344f_tx_0x7E.png",
+      "contentUrl": "https://thethreethatsfour1.github.io/sybil-physical-experiment/data/h344f_tx_0x7E.png",
+      "encodingFormat": "image/png"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "data/h344f_tx_0x7E.rowmean.csv",
+      "contentUrl": "https://thethreethatsfour1.github.io/sybil-physical-experiment/data/h344f_tx_0x7E.rowmean.csv",
+      "encodingFormat": "text/csv"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "data/h344f_tx_0xFF.png",
+      "contentUrl": "https://thethreethatsfour1.github.io/sybil-physical-experiment/data/h344f_tx_0xFF.png",
+      "encodingFormat": "image/png"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "data/h344f_tx_0xFF.rowmean.csv",
+      "contentUrl": "https://thethreethatsfour1.github.io/sybil-physical-experiment/data/h344f_tx_0xFF.rowmean.csv",
+      "encodingFormat": "text/csv"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "data/scope-demo.json",
+      "contentUrl": "https://thethreethatsfour1.github.io/sybil-physical-experiment/data/scope-demo.json",
+      "encodingFormat": "application/json"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "plots/1_transmissions.png",
+      "contentUrl": "https://thethreethatsfour1.github.io/sybil-physical-experiment/plots/1_transmissions.png",
+      "encodingFormat": "image/png"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "plots/2_nulls.png",
+      "contentUrl": "https://thethreethatsfour1.github.io/sybil-physical-experiment/plots/2_nulls.png",
+      "encodingFormat": "image/png"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "plots/3_need_sweep.png",
+      "contentUrl": "https://thethreethatsfour1.github.io/sybil-physical-experiment/plots/3_need_sweep.png",
+      "encodingFormat": "image/png"
+    },
+    {
+      "@type": "DataDownload",
+      "name": "plots/4_surrogate_specificity.png",
+      "contentUrl": "https://thethreethatsfour1.github.io/sybil-physical-experiment/plots/4_surrogate_specificity.png",
+      "encodingFormat": "image/png"
+    }
+  ]
+}
