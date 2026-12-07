@@ -109,3 +109,20 @@ footer { border-top: 1px solid var(--line); border-bottom: 0; font-size: .95rem;
 .scope-tree li:before{content:"";position:absolute;left:-.35rem;top:.72rem;width:.55rem;border-top:1px solid rgba(255,255,255,.2)}
 .scope-outcome{display:inline-block;min-width:5rem;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;opacity:.72}
 @media(max-width:760px){.scope-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.scope-package-grid{grid-template-columns:1fr}}
+/* Bench — requalification planner */
+[data-bench]{border:1px solid rgba(255,255,255,.18);border-radius:.6rem;padding:1rem 1.1rem;margin:1.4rem 0}
+[data-bench] legend{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.8rem;text-transform:uppercase;letter-spacing:.11em;opacity:.75}
+[data-bench] fieldset{border:1px solid rgba(255,255,255,.12);border-radius:.5rem;padding:.7rem .9rem;margin:1rem 0}
+.bench-grid{display:grid;gap:.5rem 1.2rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));margin:.6rem 0}
+.bench-grid label{display:grid;gap:.25rem;align-content:start;font-size:.95rem}
+.bench-grid label:has(input[type=checkbox]){display:flex;gap:.5rem;align-items:baseline}
+[data-bench] input[type=number],[data-bench-verify] textarea{font:inherit;width:100%;max-width:9rem;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:inherit;padding:.35rem .5rem;border-radius:.35rem}
+[data-bench-verify] textarea{max-width:100%;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.82rem}
+[data-bench] button,[data-bench-verify] button{font:inherit;cursor:pointer;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:inherit;padding:.45rem .8rem;border-radius:.4rem}
+[data-bench] button:hover,[data-bench-verify] button:hover{border-color:rgba(255,255,255,.6)}
+.bench-verdict{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:1rem;padding:.6rem .8rem;border-radius:.4rem;border-left:3px solid var(--accent)}
+.bench-verdict.ok{background:rgba(120,255,180,.08)}
+.bench-verdict.bad{background:rgba(255,140,120,.10);border-left-color:#ff8c78}
+.bench-price{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;opacity:.7;font-size:.85rem}
+[data-bench] pre{max-height:22rem;overflow:auto;font-size:.78rem}
+[data-bench] ol{margin:.4rem 0 1rem}
