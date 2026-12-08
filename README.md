@@ -43,4 +43,10 @@ defined on the [About Sybil](about-sybil.md) page; every claim's tier, sample an
 
 To cite this evidence pack, use [CITATION.cff](CITATION.cff) (GitHub's "Cite this repository" button reads it).
 
-Code is MIT licensed. Data, figures and prose are CC BY 4.0.
+## Licensing
+
+**Current position:** Proprietary — **All Rights Reserved** for new material and revisions first published on or after 8 December 2026, unless expressly stated otherwise.
+
+Earlier releases of this repository stated that code was MIT licensed and data, figures and prose were CC BY 4.0. Rights already validly granted under those licences remain valid for material covered by those earlier releases. No new open-source or Creative Commons licence is granted to later proprietary work merely because this repository remains publicly viewable.
+
+Commercial or implementation rights for proprietary Sybil / ASE material require a separate written agreement with Mathew Cesare Haines.
