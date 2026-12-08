@@ -1,27 +1,15 @@
-MIT License (code in code/); data, figures and prose are CC BY 4.0.
+# Proprietary Rights Notice — sybil-physical-experiment
 
-Copyright (c) 2026 the Sybil / ASE project.
+Copyright © 2026 Mathew Cesare Haines. **All Rights Reserved.**
 
-MIT License — applies to the source code in code/:
+Current and future original material first published in this repository on or after 8 December 2026 is proprietary unless expressly stated otherwise. Public visibility of this evidence repository does not grant any new licence or permission to reproduce, modify, redistribute, implement, sublicense or commercially exploit proprietary Sybil / ASE material.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+Any commercial licence, technical collaboration, implementation right or broader disclosure requires a separate written agreement with Mathew Cesare Haines.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+## Historical licensing
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+Earlier releases of this repository stated that code in `code/` was licensed under the MIT License and that data, figures and prose were licensed under CC BY 4.0. Rights already validly granted under those licences remain valid for material covered by those earlier releases. This notice does not revoke those grants.
 
-Data files (data/), figures (plots/) and prose (index.md, README.md) are
-licensed under the Creative Commons Attribution 4.0 International License
-(CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
+New material and revisions first published on or after 8 December 2026 are **All Rights Reserved** unless expressly licensed otherwise.
+
+Third-party material remains subject to its own applicable licence.
